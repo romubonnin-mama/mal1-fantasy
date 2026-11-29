@@ -23,7 +23,7 @@
     {
       "rang": 5,
       "nom": "ADRIEN",
-      "pts": 408
+      "pts": 406
     },
     {
       "rang": 6,
@@ -44,7 +44,7 @@
   "derniere_journee": 12,
   "journee_ouverte": 12,
   "scores_journee": {
-    "ADRIEN": 36,
+    "ADRIEN": 34,
     "ANTHONY": 25,
     "BASTIEN": 55,
     "FAB": 35,
@@ -165,7 +165,7 @@
       "ROMU": 35
     },
     "12": {
-      "ADRIEN": 36,
+      "ADRIEN": 34,
       "ANTHONY": 25,
       "BASTIEN": 55,
       "FAB": 35,
@@ -55735,8 +55735,8 @@
             "nom": "F.NAZINHO",
             "statut": "",
             "cap": "",
-            "tj": "M",
-            "tj_pts": 3,
+            "tj": "13",
+            "tj_pts": 1,
             "bm": {
               "val": 0,
               "pts": 0
@@ -55773,7 +55773,7 @@
               "val": 0,
               "pts": 0
             },
-            "pts": 5
+            "pts": 3
           },
           {
             "nom": "A.HAKIMI",
@@ -60941,7 +60941,7 @@
       },
       {
         "j": 12,
-        "pts": 408
+        "pts": 406
       }
     ],
     "ROMU": [
