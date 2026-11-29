@@ -3606,5 +3606,68 @@
         "absent": true
       }
     }
+  },
+  "12": {
+    "ADRIEN": {
+      "K.TRAPP": {
+        "full_match": true
+      },
+      "P.LEES-MELOU": {
+        "sort_a": 73,
+        "yellow_cards": true
+      },
+      "H.MAGNETTI": {
+        "full_match": true
+      }
+    },
+    "ANTHONY": {
+      "K.LALA": {
+        "absent": true
+      },
+      "I.KEBBAL": {
+        "entre_a": 46,
+        "yellow_cards": true
+      },
+      "P.PAGIS": {
+        "full_match": true
+      }
+    },
+    "BASTIEN": {
+      "J.CHOTARD": {
+        "full_match": true
+      }
+    },
+    "FAB": {
+      "L.SINAYOKO": {
+        "full_match": true
+      },
+      "L.AJORQUE": {
+        "full_match": true
+      }
+    },
+    "FLORIAN": {
+      "D.COPPOLA": {
+        "full_match": true
+      }
+    },
+    "MICKA": {
+      "K.DOUMBIA": {
+        "sort_a": 73,
+        "assists": 1
+      }
+    },
+    "ROMU": {
+      "L.KOLEOSHO": {
+        "sort_a": 80,
+        "yellow_cards": true
+      },
+      "P.MBOUP": {
+        "sort_a": 73
+      },
+      "B.LOCKO": {
+        "full_match": true,
+        "cs": true
+      }
+    }
   }
 }

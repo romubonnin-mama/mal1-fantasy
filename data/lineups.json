@@ -1640,7 +1640,6 @@
     },
     "BASTIEN": {
       "titulaires": [
-        "S.SELVIK",
         "M.UDOL",
         "T.WEAH",
         "V.ALEXSANDRO",
@@ -1650,7 +1649,8 @@
         "M.LOPEZ",
         "E.LEPAUL",
         "S.NANASI",
-        "J.MAJA"
+        "J.MAJA",
+        "R.RISSER"
       ],
       "capitaine": null,
       "coeff": 1
