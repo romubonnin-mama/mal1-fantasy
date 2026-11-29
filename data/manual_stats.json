@@ -3658,7 +3658,8 @@
         "sort_a": 82
       },
       "S.DIOP": {
-        "sort_a": 74
+        "sort_a": 74,
+        "yellow_cards": true
       },
       "M.IFNAOUI": {
         "sort_a": 66
@@ -3679,7 +3680,6 @@
         "full_match": true
       },
       "A.HARIT": {},
-      "M.LOPEZ": {},
       "E.LEPAUL": {},
       "S.NANASI": {
         "sort_a": 66,
@@ -3699,6 +3699,9 @@
         "absent": true
       },
       "M.TALBI": {
+        "full_match": true
+      },
+      "M.LOPEZ": {
         "full_match": true
       }
     },
@@ -3810,7 +3813,8 @@
       },
       "A.SEKO": {
         "full_match": true,
-        "be_malus": true
+        "be_malus": true,
+        "assists": 1
       },
       "Y.DIOUF": {
         "full_match": true
