@@ -3608,48 +3608,15 @@
     }
   },
   "12": {
-    "ADRIEN": {
-      "K.TRAPP": {
-        "full_match": true
-      },
-      "F.NAZINHO": {},
-      "R.PERRAUD": {
-        "sort_a": 71
-      },
-      "V.VITINHA": {
-        "sort_a": 80
-      },
-      "R.FAIVRE": {},
-      "P.LEES-MELOU": {
-        "sort_a": 73,
-        "yellow_cards": true
-      },
-      "H.MAGNETTI": {
-        "full_match": true
-      },
-      "G.YASSINE": {
-        "sort_a": 79,
-        "assists": 1
-      },
-      "M.SKORAS": {
-        "absent": true
-      },
-      "F.THAUVIN": {
-        "full_match": true,
-        "assists": 1
-      },
-      "A.HAKIMI": {
+    "ROMU": {
+      "M.SAFONOV": {
         "full_match": true,
         "cs": true
-      }
-    },
-    "ROMU": {
-      "A.VINICIUS": {},
+      },
       "B.LOCKO": {
         "full_match": true,
         "cs": true
       },
-      "S.SANE": {},
       "L.KOLEOSHO": {
         "sort_a": 80,
         "yellow_cards": true
@@ -3665,29 +3632,21 @@
         "sort_a": 66
       },
       "E.NUAMAH": {},
-      "P.BRUNNER": {},
       "P.MBOUP": {
         "sort_a": 73
       },
-      "M.SAFONOV": {
+      "P.BRUNNER": {
+        "absent": true
+      },
+      "A.VINICIUS": {
         "full_match": true,
-        "cs": true
+        "be_malus": true
+      },
+      "S.SANE": {
+        "full_match": true
       }
     },
     "BASTIEN": {
-      "T.WEAH": {},
-      "J.CHOTARD": {
-        "full_match": true
-      },
-      "A.HARIT": {},
-      "E.LEPAUL": {},
-      "S.NANASI": {
-        "sort_a": 66,
-        "goals": 1
-      },
-      "J.MAJA": {
-        "sort_a": 69
-      },
       "R.RISSER": {
         "full_match": true
       },
@@ -3695,109 +3654,138 @@
         "full_match": true,
         "assists": 1
       },
+      "T.WEAH": {
+        "sort_a": 91
+      },
       "V.ALEXSANDRO": {
         "absent": true
       },
       "M.TALBI": {
         "full_match": true
       },
+      "J.CHOTARD": {
+        "full_match": true
+      },
+      "A.HARIT": {
+        "sort_a": 88,
+        "assists": 1
+      },
       "M.LOPEZ": {
         "full_match": true
-      }
-    },
-    "FLORIAN": {
-      "D.COPPOLA": {
-        "full_match": true
       },
-      "M.NIAKHATE": {},
-      "C.TOLISSO": {},
-      "B.VANDENBOOMEN": {
-        "sort_a": 83,
-        "assists": 1
-      },
-      "T.JORGENSEN": {},
-      "I.PAIXAO": {},
-      "L.MAFOUTA": {
-        "sort_a": 82,
+      "S.NANASI": {
+        "sort_a": 66,
         "goals": 1
       },
-      "C.TENGSTEDT": {},
-      "O.CAMARA": {
-        "full_match": true,
-        "be_malus": true
+      "J.MAJA": {
+        "sort_a": 69
       },
-      "J.CLAUSS": {
+      "E.LEPAUL": {
+        "full_match": true,
+        "goals": 1,
+        "pen_scored": 1
+      }
+    },
+    "JEROME": {
+      "I.GANIOU": {
+        "entre_a": 74
+      },
+      "K.COULIBALY": {
+        "full_match": true
+      },
+      "N.NGOY": {
         "full_match": true,
         "assists": 1
       },
-      "Y.MVOGO": {
+      "G.REYNA": {
+        "entre_a": 66
+      },
+      "J.MAKENGO": {
+        "sort_a": 76
+      },
+      "O.DEMBELE": {
+        "sort_a": 75,
+        "goals": 1
+      },
+      "C.ARCHER": {
+        "full_match": true
+      },
+      "B.SAMBA": {
+        "absent": true
+      },
+      "L.BLAS": {
+        "absent": true
+      },
+      "E.DIER": {
+        "full_match": true,
+        "yellow_cards": true
+      },
+      "L.CAMARA": {
         "full_match": true
       }
     },
     "MICKA": {
+      "B.OZER": {
+        "full_match": true
+      },
       "A.KOUASSI": {
         "sort_a": 71
       },
-      "V.VANDERSON": {},
-      "K.DOUMBIA": {
-        "sort_a": 73,
-        "assists": 1
-      },
-      "A.DONNUM": {},
-      "H.ABDELLI": {},
-      "E.MBAPPE": {},
-      "A.GOUIRI": {},
-      "M.AMOURA": {
-        "sort_a": 61,
-        "assists": 1
+      "V.VANDERSON": {
+        "sort_a": 77,
+        "goals": 1,
+        "yellow_cards": true
       },
       "L.RAOLISOA": {
         "full_match": true,
         "be_malus": true
       },
-      "B.OZER": {
-        "full_match": true
+      "K.DOUMBIA": {
+        "sort_a": 73,
+        "assists": 1
+      },
+      "A.DONNUM": {
+        "entre_a": 89,
+        "yellow_cards": true
       },
       "A.MILLE": {
         "full_match": true
-      }
-    },
-    "ANTHONY": {
-      "D.GREIF": {},
-      "N.AGUERD": {},
-      "K.LALA": {
-        "absent": true
       },
-      "I.KEBBAL": {
-        "entre_a": 46,
-        "yellow_cards": true
+      "H.ABDELLI": {
+        "sort_a": 70
       },
-      "V.RONGIER": {},
-      "C.CASSERES": {},
-      "P.PAGIS": {
-        "full_match": true
+      "E.MBAPPE": {
+        "sort_a": 62
       },
-      "D.BAKWA": {
-        "entre_a": 62,
-        "yellow_cards": true
+      "A.GOUIRI": {
+        "sort_a": 91,
+        "goals": 1
       },
-      "M.GODO": {
-        "entre_a": 79
-      },
-      "S.ABDULHAMID": {
-        "full_match": true,
+      "M.AMOURA": {
+        "sort_a": 61,
         "assists": 1
-      },
-      "W.PACHO": {
-        "full_match": true,
-        "cs": true
       }
     },
     "FAB": {
-      "Z.ATHEKAME": {},
-      "R.NICOLAISEN": {},
-      "M.NAGIDA": {},
-      "PE.HOJBJERG": {},
+      "Y.DIOUF": {
+        "full_match": true
+      },
+      "A.SEKO": {
+        "full_match": true,
+        "be_malus": true,
+        "assists": 1
+      },
+      "R.NICOLAISEN": {
+        "sort_a": 46
+      },
+      "M.NAGIDA": {
+        "be_malus": true,
+        "full_match": true,
+        "yellow_cards": true
+      },
+      "W.ZAIRE-EMERY": {
+        "full_match": true
+      },
       "A.RICHARDSON": {
         "sort_a": 69
       },
@@ -3811,43 +3799,137 @@
       "L.AJORQUE": {
         "full_match": true
       },
-      "A.SEKO": {
+      "PE.HOJBJERG": {
+        "full_match": true
+      },
+      "Z.ATHEKAME": {
         "full_match": true,
-        "be_malus": true,
-        "assists": 1
-      },
-      "Y.DIOUF": {
-        "full_match": true
-      },
-      "W.ZAIRE-EMERY": {
-        "full_match": true
+        "be_malus": true
       }
     },
-    "JEROME": {
-      "B.SAMBA": {},
-      "I.GANIOU": {
-        "entre_a": 74
+    "ANTHONY": {
+      "K.LALA": {
+        "absent": true
       },
-      "E.DIER": {},
-      "G.REYNA": {
-        "entre_a": 66
+      "W.PACHO": {
+        "full_match": true,
+        "cs": true
       },
-      "L.BLAS": {},
-      "J.MAKENGO": {
-        "sort_a": 76
-      },
-      "L.CAMARA": {},
-      "O.DEMBELE": {
-        "sort_a": 75,
-        "goals": 1
-      },
-      "C.ARCHER": {},
-      "K.COULIBALY": {
-        "full_match": true
-      },
-      "N.NGOY": {
+      "S.ABDULHAMID": {
         "full_match": true,
         "assists": 1
+      },
+      "I.KEBBAL": {
+        "entre_a": 46,
+        "yellow_cards": true
+      },
+      "P.PAGIS": {
+        "full_match": true
+      },
+      "D.BAKWA": {
+        "entre_a": 62,
+        "yellow_cards": true
+      },
+      "M.GODO": {
+        "entre_a": 79
+      },
+      "N.AGUERD": {
+        "full_match": true,
+        "cs": true
+      },
+      "C.CASSERES": {
+        "full_match": true
+      },
+      "V.RONGIER": {
+        "full_match": true
+      },
+      "D.GREIF": {
+        "full_match": true,
+        "be_malus": true
+      }
+    },
+    "ADRIEN": {
+      "K.TRAPP": {
+        "full_match": true
+      },
+      "A.HAKIMI": {
+        "full_match": true,
+        "cs": true
+      },
+      "R.PERRAUD": {
+        "sort_a": 71
+      },
+      "M.SKORAS": {
+        "absent": true
+      },
+      "V.VITINHA": {
+        "sort_a": 80
+      },
+      "P.LEES-MELOU": {
+        "sort_a": 73,
+        "yellow_cards": true
+      },
+      "H.MAGNETTI": {
+        "full_match": true
+      },
+      "F.THAUVIN": {
+        "full_match": true,
+        "assists": 1
+      },
+      "G.YASSINE": {
+        "sort_a": 79,
+        "assists": 1
+      },
+      "R.FAIVRE": {
+        "full_match": true
+      },
+      "F.NAZINHO": {
+        "full_match": true,
+        "assists": 1
+      }
+    },
+    "FLORIAN": {
+      "Y.MVOGO": {
+        "full_match": true
+      },
+      "D.COPPOLA": {
+        "full_match": true
+      },
+      "J.CLAUSS": {
+        "full_match": true,
+        "assists": 1
+      },
+      "O.CAMARA": {
+        "full_match": true,
+        "be_malus": true
+      },
+      "B.VANDENBOOMEN": {
+        "sort_a": 83,
+        "assists": 1
+      },
+      "T.JORGENSEN": {
+        "pen_scored": 1,
+        "full_match": true
+      },
+      "L.MAFOUTA": {
+        "sort_a": 82,
+        "goals": 1
+      },
+      "I.PAIXAO": {
+        "full_match": true,
+        "pen_scored": 1
+      },
+      "C.TENGSTEDT": {
+        "pen_scored": 1,
+        "assists": 1,
+        "sort_a": 89
+      },
+      "M.NIAKHATE": {
+        "full_match": true,
+        "be_malus": true
+      },
+      "C.TOLISSO": {
+        "full_match": true
       }
     }
   }

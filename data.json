@@ -3,55 +3,55 @@
     {
       "rang": 1,
       "nom": "FLORIAN",
-      "pts": 432
+      "pts": 454
     },
     {
       "rang": 2,
       "nom": "FAB",
-      "pts": 419
+      "pts": 427
     },
     {
       "rang": 3,
-      "nom": "ADRIEN",
-      "pts": 400
+      "nom": "BASTIEN",
+      "pts": 413
     },
     {
       "rang": 4,
-      "nom": "BASTIEN",
-      "pts": 398
+      "nom": "MICKA",
+      "pts": 409
     },
     {
       "rang": 5,
-      "nom": "MICKA",
-      "pts": 395
+      "nom": "ADRIEN",
+      "pts": 408
     },
     {
       "rang": 6,
       "nom": "ROMU",
-      "pts": 366
+      "pts": 371
     },
     {
       "rang": 7,
       "nom": "ANTHONY",
-      "pts": 343
+      "pts": 354
     },
     {
       "rang": 8,
       "nom": "JEROME",
-      "pts": 333
+      "pts": 341
     }
   ],
   "derniere_journee": 12,
   "journee_ouverte": 12,
   "scores_journee": {
-    "ADRIEN": 28,
-    "ANTHONY": 14,
-    "BASTIEN": 40,
-    "FAB": 27,
-    "FLORIAN": 23,
-    "JEROME": 18,
-    "MICKA": 20,
-    "ROMU": 21
+    "ADRIEN": 36,
+    "ANTHONY": 25,
+    "BASTIEN": 55,
+    "FAB": 35,
+    "FLORIAN": 45,
+    "JEROME": 26,
+    "MICKA": 34,
+    "ROMU": 26
   },
   "historique": {
     "1": {
@@ -165,14 +165,14 @@
       "ROMU": 35
     },
     "12": {
-      "ADRIEN": 28,
-      "ANTHONY": 14,
-      "BASTIEN": 40,
-      "FAB": 27,
-      "FLORIAN": 23,
-      "JEROME": 18,
-      "MICKA": 20,
-      "ROMU": 21
+      "ADRIEN": 36,
+      "ANTHONY": 25,
+      "BASTIEN": 55,
+      "FAB": 35,
+      "FLORIAN": 45,
+      "JEROME": 26,
+      "MICKA": 34,
+      "ROMU": 26
     }
   },
   "detail_journees": {
@@ -55735,8 +55735,8 @@
             "nom": "F.NAZINHO",
             "statut": "",
             "cap": "",
-            "tj": "0",
-            "tj_pts": 0,
+            "tj": "M",
+            "tj_pts": 3,
             "bm": {
               "val": 0,
               "pts": 0
@@ -55762,8 +55762,8 @@
               "pts": 0
             },
             "pd": {
-              "val": 0,
-              "pts": 0
+              "val": 1,
+              "pts": 2
             },
             "cj": {
               "val": 0,
@@ -55773,7 +55773,7 @@
               "val": 0,
               "pts": 0
             },
-            "pts": 0
+            "pts": 5
           },
           {
             "nom": "A.HAKIMI",
@@ -56045,8 +56045,8 @@
             "nom": "R.FAIVRE",
             "statut": "",
             "cap": "",
-            "tj": "0",
-            "tj_pts": 0,
+            "tj": "M",
+            "tj_pts": 3,
             "bm": {
               "val": 0,
               "pts": 0
@@ -56083,7 +56083,7 @@
               "val": 0,
               "pts": 0
             },
-            "pts": 0
+            "pts": 3
           },
           {
             "nom": "P.LEES-MELOU",
@@ -56315,15 +56315,15 @@
             "nom": "D.GREIF",
             "statut": "",
             "cap": "",
-            "tj": "0",
-            "tj_pts": 0,
+            "tj": "M",
+            "tj_pts": 3,
             "bm": {
               "val": 0,
               "pts": 0
             },
             "be": {
-              "val": 0,
-              "pts": 0
+              "val": 3,
+              "pts": -2
             },
             "bcsc": {
               "val": 0,
@@ -56353,7 +56353,7 @@
               "val": 0,
               "pts": 0
             },
-            "pts": 0
+            "pts": 1
           }
         ],
         "D": [
@@ -56361,8 +56361,8 @@
             "nom": "N.AGUERD",
             "statut": "",
             "cap": "",
-            "tj": "0",
-            "tj_pts": 0,
+            "tj": "M",
+            "tj_pts": 3,
             "bm": {
               "val": 0,
               "pts": 0
@@ -56376,8 +56376,8 @@
               "pts": 0
             },
             "cs": {
-              "val": 0,
-              "pts": 0
+              "val": 1,
+              "pts": 1
             },
             "pm": {
               "val": 0,
@@ -56399,7 +56399,7 @@
               "val": 0,
               "pts": 0
             },
-            "pts": 0
+            "pts": 4
           },
           {
             "nom": "K.LALA",
@@ -56627,8 +56627,8 @@
             "nom": "V.RONGIER",
             "statut": "",
             "cap": "",
-            "tj": "0",
-            "tj_pts": 0,
+            "tj": "M",
+            "tj_pts": 3,
             "bm": {
               "val": 0,
               "pts": 0
@@ -56665,14 +56665,14 @@
               "val": 0,
               "pts": 0
             },
-            "pts": 0
+            "pts": 3
           },
           {
             "nom": "C.CASSERES",
             "statut": "",
             "cap": "",
-            "tj": "0",
-            "tj_pts": 0,
+            "tj": "M",
+            "tj_pts": 3,
             "bm": {
               "val": 0,
               "pts": 0
@@ -56709,7 +56709,7 @@
               "val": 0,
               "pts": 0
             },
-            "pts": 0
+            "pts": 3
           },
           {
             "nom": "A.BOURABAA",
@@ -57031,8 +57031,8 @@
             "nom": "T.WEAH",
             "statut": "",
             "cap": "",
-            "tj": "0",
-            "tj_pts": 0,
+            "tj": "91",
+            "tj_pts": 3,
             "bm": {
               "val": 0,
               "pts": 0
@@ -57069,7 +57069,7 @@
               "val": 0,
               "pts": 0
             },
-            "pts": 0
+            "pts": 3
           },
           {
             "nom": "V.ALEXSANDRO",
@@ -57297,8 +57297,8 @@
             "nom": "A.HARIT",
             "statut": "",
             "cap": "",
-            "tj": "0",
-            "tj_pts": 0,
+            "tj": "88",
+            "tj_pts": 3,
             "bm": {
               "val": 0,
               "pts": 0
@@ -57324,8 +57324,8 @@
               "pts": 0
             },
             "pd": {
-              "val": 0,
-              "pts": 0
+              "val": 1,
+              "pts": 2
             },
             "cj": {
               "val": 0,
@@ -57335,7 +57335,7 @@
               "val": 0,
               "pts": 0
             },
-            "pts": 0
+            "pts": 5
           },
           {
             "nom": "A.WITSEL",
@@ -57431,11 +57431,11 @@
             "nom": "E.LEPAUL",
             "statut": "",
             "cap": "",
-            "tj": "0",
-            "tj_pts": 0,
+            "tj": "M",
+            "tj_pts": 3,
             "bm": {
-              "val": 0,
-              "pts": 0
+              "val": 1,
+              "pts": 2
             },
             "be": {
               "val": 0,
@@ -57450,8 +57450,8 @@
               "pts": 0
             },
             "pm": {
-              "val": 0,
-              "pts": 0
+              "val": 1,
+              "pts": 2
             },
             "pma": {
               "val": 0,
@@ -57469,7 +57469,7 @@
               "val": 0,
               "pts": 0
             },
-            "pts": 0
+            "pts": 7
           },
           {
             "nom": "S.NANASI",
@@ -57657,15 +57657,15 @@
             "nom": "Z.ATHEKAME",
             "statut": "",
             "cap": "",
-            "tj": "0",
-            "tj_pts": 0,
+            "tj": "M",
+            "tj_pts": 3,
             "bm": {
               "val": 0,
               "pts": 0
             },
             "be": {
-              "val": 0,
-              "pts": 0
+              "val": 3,
+              "pts": -1
             },
             "bcsc": {
               "val": 0,
@@ -57695,7 +57695,7 @@
               "val": 0,
               "pts": 0
             },
-            "pts": 0
+            "pts": 2
           },
           {
             "nom": "A.SEKO",
@@ -57745,8 +57745,8 @@
             "nom": "R.NICOLAISEN",
             "statut": "",
             "cap": "",
-            "tj": "0",
-            "tj_pts": 0,
+            "tj": "46",
+            "tj_pts": 2,
             "bm": {
               "val": 0,
               "pts": 0
@@ -57783,21 +57783,21 @@
               "val": 0,
               "pts": 0
             },
-            "pts": 0
+            "pts": 2
           },
           {
             "nom": "M.NAGIDA",
             "statut": "",
             "cap": "",
-            "tj": "0",
-            "tj_pts": 0,
+            "tj": "M",
+            "tj_pts": 3,
             "bm": {
               "val": 0,
               "pts": 0
             },
             "be": {
-              "val": 0,
-              "pts": 0
+              "val": 3,
+              "pts": -1
             },
             "bcsc": {
               "val": 0,
@@ -57820,14 +57820,14 @@
               "pts": 0
             },
             "cj": {
-              "val": 0,
-              "pts": 0
+              "val": 1,
+              "pts": -1
             },
             "cr": {
               "val": 0,
               "pts": 0
             },
-            "pts": 0
+            "pts": 1
           }
         ],
         "M": [
@@ -57967,8 +57967,8 @@
             "nom": "PE.HOJBJERG",
             "statut": "",
             "cap": "",
-            "tj": "0",
-            "tj_pts": 0,
+            "tj": "M",
+            "tj_pts": 3,
             "bm": {
               "val": 0,
               "pts": 0
@@ -58005,7 +58005,7 @@
               "val": 0,
               "pts": 0
             },
-            "pts": 0
+            "pts": 3
           },
           {
             "nom": "A.RICHARDSON",
@@ -58327,15 +58327,15 @@
             "nom": "M.NIAKHATE",
             "statut": "",
             "cap": "",
-            "tj": "0",
-            "tj_pts": 0,
+            "tj": "M",
+            "tj_pts": 3,
             "bm": {
               "val": 0,
               "pts": 0
             },
             "be": {
-              "val": 0,
-              "pts": 0
+              "val": 3,
+              "pts": -1
             },
             "bcsc": {
               "val": 0,
@@ -58365,7 +58365,7 @@
               "val": 0,
               "pts": 0
             },
-            "pts": 0
+            "pts": 2
           },
           {
             "nom": "O.CAMARA",
@@ -58505,8 +58505,8 @@
             "nom": "C.TOLISSO",
             "statut": "",
             "cap": "",
-            "tj": "0",
-            "tj_pts": 0,
+            "tj": "M",
+            "tj_pts": 3,
             "bm": {
               "val": 0,
               "pts": 0
@@ -58543,7 +58543,7 @@
               "val": 0,
               "pts": 0
             },
-            "pts": 0
+            "pts": 3
           },
           {
             "nom": "B.VANDENBOOMEN",
@@ -58593,8 +58593,8 @@
             "nom": "T.JORGENSEN",
             "statut": "",
             "cap": "",
-            "tj": "0",
-            "tj_pts": 0,
+            "tj": "M",
+            "tj_pts": 3,
             "bm": {
               "val": 0,
               "pts": 0
@@ -58612,8 +58612,8 @@
               "pts": 0
             },
             "pm": {
-              "val": 0,
-              "pts": 0
+              "val": 1,
+              "pts": 2
             },
             "pma": {
               "val": 0,
@@ -58631,7 +58631,7 @@
               "val": 0,
               "pts": 0
             },
-            "pts": 0
+            "pts": 5
           }
         ],
         "A": [
@@ -58639,8 +58639,8 @@
             "nom": "I.PAIXAO",
             "statut": "",
             "cap": "",
-            "tj": "0",
-            "tj_pts": 0,
+            "tj": "M",
+            "tj_pts": 3,
             "bm": {
               "val": 0,
               "pts": 0
@@ -58658,8 +58658,8 @@
               "pts": 0
             },
             "pm": {
-              "val": 0,
-              "pts": 0
+              "val": 1,
+              "pts": 2
             },
             "pma": {
               "val": 0,
@@ -58677,7 +58677,7 @@
               "val": 0,
               "pts": 0
             },
-            "pts": 0
+            "pts": 5
           },
           {
             "nom": "L.MAFOUTA",
@@ -58771,8 +58771,8 @@
             "nom": "C.TENGSTEDT",
             "statut": "",
             "cap": "",
-            "tj": "0",
-            "tj_pts": 0,
+            "tj": "89",
+            "tj_pts": 3,
             "bm": {
               "val": 0,
               "pts": 0
@@ -58790,16 +58790,16 @@
               "pts": 0
             },
             "pm": {
-              "val": 0,
-              "pts": 0
+              "val": 1,
+              "pts": 2
             },
             "pma": {
               "val": 0,
               "pts": 0
             },
             "pd": {
-              "val": 0,
-              "pts": 0
+              "val": 1,
+              "pts": 2
             },
             "cj": {
               "val": 0,
@@ -58809,7 +58809,7 @@
               "val": 0,
               "pts": 0
             },
-            "pts": 0
+            "pts": 7
           }
         ]
       },
@@ -58817,7 +58817,7 @@
         "G": [
           {
             "nom": "B.SAMBA",
-            "statut": "",
+            "statut": "A",
             "cap": "",
             "tj": "0",
             "tj_pts": 0,
@@ -58953,8 +58953,8 @@
             "nom": "E.DIER",
             "statut": "",
             "cap": "",
-            "tj": "0",
-            "tj_pts": 0,
+            "tj": "M",
+            "tj_pts": 3,
             "bm": {
               "val": 0,
               "pts": 0
@@ -58984,14 +58984,14 @@
               "pts": 0
             },
             "cj": {
-              "val": 0,
-              "pts": 0
+              "val": 1,
+              "pts": -1
             },
             "cr": {
               "val": 0,
               "pts": 0
             },
-            "pts": 0
+            "pts": 2
           },
           {
             "nom": "K.COULIBALY",
@@ -59173,7 +59173,7 @@
           },
           {
             "nom": "L.BLAS",
-            "statut": "",
+            "statut": "A",
             "cap": "",
             "tj": "0",
             "tj_pts": 0,
@@ -59263,8 +59263,8 @@
             "nom": "L.CAMARA",
             "statut": "",
             "cap": "",
-            "tj": "0",
-            "tj_pts": 0,
+            "tj": "M",
+            "tj_pts": 3,
             "bm": {
               "val": 0,
               "pts": 0
@@ -59301,7 +59301,7 @@
               "val": 0,
               "pts": 0
             },
-            "pts": 0
+            "pts": 3
           }
         ],
         "A": [
@@ -59397,8 +59397,8 @@
             "nom": "C.ARCHER",
             "statut": "",
             "cap": "",
-            "tj": "0",
-            "tj_pts": 0,
+            "tj": "M",
+            "tj_pts": 3,
             "bm": {
               "val": 0,
               "pts": 0
@@ -59435,7 +59435,7 @@
               "val": 0,
               "pts": 0
             },
-            "pts": 0
+            "pts": 3
           }
         ]
       },
@@ -59623,11 +59623,11 @@
             "nom": "V.VANDERSON",
             "statut": "",
             "cap": "",
-            "tj": "0",
-            "tj_pts": 0,
+            "tj": "77",
+            "tj_pts": 3,
             "bm": {
-              "val": 0,
-              "pts": 0
+              "val": 1,
+              "pts": 3
             },
             "be": {
               "val": 0,
@@ -59654,14 +59654,14 @@
               "pts": 0
             },
             "cj": {
-              "val": 0,
-              "pts": 0
+              "val": 1,
+              "pts": -1
             },
             "cr": {
               "val": 0,
               "pts": 0
             },
-            "pts": 0
+            "pts": 5
           },
           {
             "nom": "L.RAOLISOA",
@@ -59757,8 +59757,8 @@
             "nom": "A.DONNUM",
             "statut": "",
             "cap": "",
-            "tj": "0",
-            "tj_pts": 0,
+            "tj": "1",
+            "tj_pts": 1,
             "bm": {
               "val": 0,
               "pts": 0
@@ -59788,8 +59788,8 @@
               "pts": 0
             },
             "cj": {
-              "val": 0,
-              "pts": 0
+              "val": 1,
+              "pts": -1
             },
             "cr": {
               "val": 0,
@@ -59845,8 +59845,8 @@
             "nom": "H.ABDELLI",
             "statut": "",
             "cap": "",
-            "tj": "0",
-            "tj_pts": 0,
+            "tj": "70",
+            "tj_pts": 2,
             "bm": {
               "val": 0,
               "pts": 0
@@ -59883,14 +59883,14 @@
               "val": 0,
               "pts": 0
             },
-            "pts": 0
+            "pts": 2
           },
           {
             "nom": "E.MBAPPE",
             "statut": "",
             "cap": "",
-            "tj": "0",
-            "tj_pts": 0,
+            "tj": "62",
+            "tj_pts": 2,
             "bm": {
               "val": 0,
               "pts": 0
@@ -59927,7 +59927,7 @@
               "val": 0,
               "pts": 0
             },
-            "pts": 0
+            "pts": 2
           }
         ],
         "A": [
@@ -59979,11 +59979,11 @@
             "nom": "A.GOUIRI",
             "statut": "",
             "cap": "",
-            "tj": "0",
-            "tj_pts": 0,
+            "tj": "91",
+            "tj_pts": 3,
             "bm": {
-              "val": 0,
-              "pts": 0
+              "val": 1,
+              "pts": 2
             },
             "be": {
               "val": 0,
@@ -60017,7 +60017,7 @@
               "val": 0,
               "pts": 0
             },
-            "pts": 0
+            "pts": 5
           },
           {
             "nom": "M.AMOURA",
@@ -60117,15 +60117,15 @@
             "nom": "A.VINICIUS",
             "statut": "",
             "cap": "",
-            "tj": "0",
-            "tj_pts": 0,
+            "tj": "M",
+            "tj_pts": 3,
             "bm": {
               "val": 0,
               "pts": 0
             },
             "be": {
-              "val": 0,
-              "pts": 0
+              "val": 3,
+              "pts": -1
             },
             "bcsc": {
               "val": 0,
@@ -60155,7 +60155,7 @@
               "val": 0,
               "pts": 0
             },
-            "pts": 0
+            "pts": 2
           },
           {
             "nom": "B.LOCKO",
@@ -60205,8 +60205,8 @@
             "nom": "S.SANE",
             "statut": "",
             "cap": "",
-            "tj": "0",
-            "tj_pts": 0,
+            "tj": "M",
+            "tj_pts": 3,
             "bm": {
               "val": 0,
               "pts": 0
@@ -60243,7 +60243,7 @@
               "val": 0,
               "pts": 0
             },
-            "pts": 0
+            "pts": 3
           },
           {
             "nom": "E.PALMIERI",
@@ -60603,7 +60603,7 @@
           },
           {
             "nom": "P.BRUNNER",
-            "statut": "",
+            "statut": "A",
             "cap": "",
             "tj": "0",
             "tj_pts": 0,
@@ -60741,7 +60741,7 @@
       },
       {
         "j": 12,
-        "pts": 432
+        "pts": 454
       }
     ],
     "FAB": [
@@ -60791,107 +60791,7 @@
       },
       {
         "j": 12,
-        "pts": 419
-      }
-    ],
-    "ADRIEN": [
-      {
-        "j": 1,
-        "pts": 38
-      },
-      {
-        "j": 2,
-        "pts": 78
-      },
-      {
-        "j": 3,
-        "pts": 109
-      },
-      {
-        "j": 4,
-        "pts": 141
-      },
-      {
-        "j": 5,
-        "pts": 170
-      },
-      {
-        "j": 6,
-        "pts": 201
-      },
-      {
-        "j": 7,
-        "pts": 234
-      },
-      {
-        "j": 8,
-        "pts": 259
-      },
-      {
-        "j": 9,
-        "pts": 315
-      },
-      {
-        "j": 10,
-        "pts": 345
-      },
-      {
-        "j": 11,
-        "pts": 372
-      },
-      {
-        "j": 12,
-        "pts": 400
-      }
-    ],
-    "MICKA": [
-      {
-        "j": 1,
-        "pts": 41
-      },
-      {
-        "j": 2,
-        "pts": 74
-      },
-      {
-        "j": 3,
-        "pts": 112
-      },
-      {
-        "j": 4,
-        "pts": 143
-      },
-      {
-        "j": 5,
-        "pts": 172
-      },
-      {
-        "j": 6,
-        "pts": 208
-      },
-      {
-        "j": 7,
-        "pts": 238
-      },
-      {
-        "j": 8,
-        "pts": 273
-      },
-      {
-        "j": 9,
-        "pts": 304
-      },
-      {
-        "j": 10,
-        "pts": 339
-      },
-      {
-        "j": 11,
-        "pts": 375
-      },
-      {
-        "j": 12,
-        "pts": 395
+        "pts": 427
       }
     ],
     "BASTIEN": [
@@ -60941,7 +60841,107 @@
       },
       {
         "j": 12,
-        "pts": 398
+        "pts": 413
+      }
+    ],
+    "MICKA": [
+      {
+        "j": 1,
+        "pts": 41
+      },
+      {
+        "j": 2,
+        "pts": 74
+      },
+      {
+        "j": 3,
+        "pts": 112
+      },
+      {
+        "j": 4,
+        "pts": 143
+      },
+      {
+        "j": 5,
+        "pts": 172
+      },
+      {
+        "j": 6,
+        "pts": 208
+      },
+      {
+        "j": 7,
+        "pts": 238
+      },
+      {
+        "j": 8,
+        "pts": 273
+      },
+      {
+        "j": 9,
+        "pts": 304
+      },
+      {
+        "j": 10,
+        "pts": 339
+      },
+      {
+        "j": 11,
+        "pts": 375
+      },
+      {
+        "j": 12,
+        "pts": 409
+      }
+    ],
+    "ADRIEN": [
+      {
+        "j": 1,
+        "pts": 38
+      },
+      {
+        "j": 2,
+        "pts": 78
+      },
+      {
+        "j": 3,
+        "pts": 109
+      },
+      {
+        "j": 4,
+        "pts": 141
+      },
+      {
+        "j": 5,
+        "pts": 170
+      },
+      {
+        "j": 6,
+        "pts": 201
+      },
+      {
+        "j": 7,
+        "pts": 234
+      },
+      {
+        "j": 8,
+        "pts": 259
+      },
+      {
+        "j": 9,
+        "pts": 315
+      },
+      {
+        "j": 10,
+        "pts": 345
+      },
+      {
+        "j": 11,
+        "pts": 372
+      },
+      {
+        "j": 12,
+        "pts": 408
       }
     ],
     "ROMU": [
@@ -60991,7 +60991,7 @@
       },
       {
         "j": 12,
-        "pts": 366
+        "pts": 371
       }
     ],
     "ANTHONY": [
@@ -61041,7 +61041,7 @@
       },
       {
         "j": 12,
-        "pts": 343
+        "pts": 354
       }
     ],
     "JEROME": [
@@ -61091,7 +61091,7 @@
       },
       {
         "j": 12,
-        "pts": 333
+        "pts": 341
       }
     ]
   },
@@ -61101,8 +61101,8 @@
     "pts": 56
   },
   "score_min": {
-    "manager": "ANTHONY",
-    "journee": 12,
-    "pts": 14
+    "manager": "FAB",
+    "journee": 11,
+    "pts": 22
   }
 }
