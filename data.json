@@ -8,7 +8,7 @@
     {
       "rang": 2,
       "nom": "FAB",
-      "pts": 427
+      "pts": 428
     },
     {
       "rang": 3,
@@ -28,12 +28,12 @@
     {
       "rang": 6,
       "nom": "ROMU",
-      "pts": 371
+      "pts": 374
     },
     {
       "rang": 7,
       "nom": "ANTHONY",
-      "pts": 354
+      "pts": 356
     },
     {
       "rang": 8,
@@ -45,13 +45,13 @@
   "journee_ouverte": 12,
   "scores_journee": {
     "ADRIEN": 34,
-    "ANTHONY": 25,
+    "ANTHONY": 27,
     "BASTIEN": 55,
-    "FAB": 35,
+    "FAB": 36,
     "FLORIAN": 45,
     "JEROME": 26,
     "MICKA": 34,
-    "ROMU": 26
+    "ROMU": 29
   },
   "historique": {
     "1": {
@@ -166,13 +166,13 @@
     },
     "12": {
       "ADRIEN": 34,
-      "ANTHONY": 25,
+      "ANTHONY": 27,
       "BASTIEN": 55,
-      "FAB": 35,
+      "FAB": 36,
       "FLORIAN": 45,
       "JEROME": 26,
       "MICKA": 34,
-      "ROMU": 26
+      "ROMU": 29
     }
   },
   "detail_journees": {
@@ -56654,8 +56654,8 @@
               "pts": 0
             },
             "pd": {
-              "val": 0,
-              "pts": 0
+              "val": 1,
+              "pts": 2
             },
             "cj": {
               "val": 0,
@@ -56665,7 +56665,7 @@
               "val": 0,
               "pts": 0
             },
-            "pts": 3
+            "pts": 5
           },
           {
             "nom": "C.CASSERES",
@@ -57760,8 +57760,8 @@
               "pts": 0
             },
             "cs": {
-              "val": 0,
-              "pts": 0
+              "val": 1,
+              "pts": 1
             },
             "pm": {
               "val": 0,
@@ -57783,7 +57783,7 @@
               "val": 0,
               "pts": 0
             },
-            "pts": 2
+            "pts": 3
           },
           {
             "nom": "M.NAGIDA",
@@ -60517,8 +60517,8 @@
             "nom": "E.NUAMAH",
             "statut": "",
             "cap": "",
-            "tj": "0",
-            "tj_pts": 0,
+            "tj": "74",
+            "tj_pts": 3,
             "bm": {
               "val": 0,
               "pts": 0
@@ -60555,7 +60555,7 @@
               "val": 0,
               "pts": 0
             },
-            "pts": 0
+            "pts": 3
           },
           {
             "nom": "J.ORTEGA",
@@ -60791,7 +60791,7 @@
       },
       {
         "j": 12,
-        "pts": 427
+        "pts": 428
       }
     ],
     "BASTIEN": [
@@ -60991,7 +60991,7 @@
       },
       {
         "j": 12,
-        "pts": 371
+        "pts": 374
       }
     ],
     "ANTHONY": [
@@ -61041,7 +61041,7 @@
       },
       {
         "j": 12,
-        "pts": 354
+        "pts": 356
       }
     ],
     "JEROME": [
