@@ -18,7 +18,7 @@
     {
       "rang": 4,
       "nom": "MICKA",
-      "pts": 409
+      "pts": 407
     },
     {
       "rang": 5,
@@ -50,7 +50,7 @@
     "FAB": 36,
     "FLORIAN": 45,
     "JEROME": 26,
-    "MICKA": 34,
+    "MICKA": 32,
     "ROMU": 29
   },
   "historique": {
@@ -171,7 +171,7 @@
       "FAB": 36,
       "FLORIAN": 45,
       "JEROME": 26,
-      "MICKA": 34,
+      "MICKA": 32,
       "ROMU": 29
     }
   },
@@ -59740,8 +59740,8 @@
               "pts": 0
             },
             "pd": {
-              "val": 1,
-              "pts": 2
+              "val": 0,
+              "pts": 0
             },
             "cj": {
               "val": 0,
@@ -59751,7 +59751,7 @@
               "val": 0,
               "pts": 0
             },
-            "pts": 5
+            "pts": 3
           },
           {
             "nom": "A.DONNUM",
@@ -60891,7 +60891,7 @@
       },
       {
         "j": 12,
-        "pts": 409
+        "pts": 407
       }
     ],
     "ADRIEN": [
