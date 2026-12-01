@@ -139,7 +139,8 @@
     ]
   },
   "report_overrides": {
-    "4": []
+    "4": [],
+    "12": []
   },
   "resultats_poule": {
     "4": {
@@ -276,15 +277,15 @@
           "a": "ADRIEN",
           "b": "FAB",
           "pts_a": 34,
-          "pts_b": 35,
+          "pts_b": 36,
           "vainqueur": "FAB"
         },
         {
           "a": "ANTHONY",
           "b": "JEROME",
-          "pts_a": 25,
+          "pts_a": 27,
           "pts_b": 26,
-          "vainqueur": "JEROME"
+          "vainqueur": "ANTHONY"
         },
         {
           "a": "BASTIEN",
@@ -296,8 +297,8 @@
         {
           "a": "MICKA",
           "b": "ROMU",
-          "pts_a": 34,
-          "pts_b": 26,
+          "pts_a": 32,
+          "pts_b": 29,
           "vainqueur": "MICKA"
         }
       ]
@@ -318,17 +319,17 @@
       "cj": 8
     },
     {
-      "nom": "MICKA",
-      "pts": 9,
+      "nom": "ANTHONY",
+      "pts": 10,
       "v": 3,
-      "n": 0,
-      "d": 2,
-      "diff_h2h": 9,
-      "bm": 5,
-      "pd": 8,
+      "n": 1,
+      "d": 1,
+      "diff_h2h": 3,
+      "bm": 2,
+      "pd": 4,
       "cs": 8,
       "cr": 0,
-      "cj": 13
+      "cj": 4
     },
     {
       "nom": "FAB",
@@ -336,25 +337,25 @@
       "v": 3,
       "n": 0,
       "d": 2,
-      "diff_h2h": 5,
+      "diff_h2h": 6,
       "bm": 7,
       "pd": 3,
-      "cs": 6,
+      "cs": 7,
       "cr": 2,
       "cj": 11
     },
     {
-      "nom": "JEROME",
-      "pts": 8,
-      "v": 2,
-      "n": 2,
-      "d": 1,
-      "diff_h2h": 2,
-      "bm": 6,
-      "pd": 6,
-      "cs": 2,
+      "nom": "MICKA",
+      "pts": 9,
+      "v": 3,
+      "n": 0,
+      "d": 2,
+      "diff_h2h": 4,
+      "bm": 5,
+      "pd": 7,
+      "cs": 8,
       "cr": 0,
-      "cj": 8
+      "cj": 13
     },
     {
       "nom": "BASTIEN",
@@ -370,17 +371,17 @@
       "cj": 4
     },
     {
-      "nom": "ANTHONY",
-      "pts": 7,
-      "v": 2,
-      "n": 1,
+      "nom": "JEROME",
+      "pts": 5,
+      "v": 1,
+      "n": 2,
       "d": 2,
-      "diff_h2h": 1,
-      "bm": 2,
-      "pd": 3,
-      "cs": 8,
+      "diff_h2h": 0,
+      "bm": 6,
+      "pd": 6,
+      "cs": 2,
       "cr": 0,
-      "cj": 4
+      "cj": 8
     },
     {
       "nom": "ROMU",
@@ -388,7 +389,7 @@
       "v": 1,
       "n": 0,
       "d": 4,
-      "diff_h2h": -26,
+      "diff_h2h": -21,
       "bm": 4,
       "pd": 1,
       "cs": 7,
@@ -401,7 +402,7 @@
       "v": 0,
       "n": 1,
       "d": 4,
-      "diff_h2h": -15,
+      "diff_h2h": -16,
       "bm": 3,
       "pd": 7,
       "cs": 6,
