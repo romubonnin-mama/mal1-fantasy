@@ -844,5 +844,43 @@
       "club": "Paris FC"
     },
     "active_from": 12
+  },
+  {
+    "id": 1796369774907,
+    "date": "2026-12-04T07:36:14.907Z",
+    "manager": "BASTIEN",
+    "type": "gardien",
+    "out": {
+      "nom": "R.RISSER",
+      "poste": "G",
+      "club": "Lens",
+      "mise": 7,
+      "id": "r.risser__lens__G"
+    },
+    "in": {
+      "nom": "E.SELVIK",
+      "poste": "G",
+      "club": "Brest"
+    },
+    "active_from": 13
+  },
+  {
+    "id": 1796369834128,
+    "date": "2026-12-04T07:37:14.128Z",
+    "manager": "JEROME",
+    "type": "gardien",
+    "out": {
+      "nom": "B.SAMBA",
+      "poste": "G",
+      "club": "Rennes",
+      "mise": 3,
+      "id": "b.samba__rennes__G"
+    },
+    "in": {
+      "nom": "L.HRADECKY",
+      "poste": "G",
+      "club": "Monaco"
+    },
+    "active_from": 13
   }
 ]
