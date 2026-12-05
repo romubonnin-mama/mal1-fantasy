@@ -1655,5 +1655,41 @@
       "capitaine": "M.UDOL",
       "coeff": 4
     }
+  },
+  "13": {
+    "FLORIAN": {
+      "titulaires": [
+        "Y.MVOGO",
+        "D.COPPOLA",
+        "J.CLAUSS",
+        "M.NIAKHATE",
+        "S.SZYMANSKI",
+        "C.TOLISSO",
+        "B.VANDENBOOMEN",
+        "T.JORGENSEN",
+        "I.PAIXAO",
+        "A.UEDA",
+        "C.TENGSTEDT"
+      ],
+      "capitaine": null,
+      "coeff": 1
+    },
+    "ROMU": {
+      "titulaires": [
+        "M.SAFONOV",
+        "A.VINICIUS",
+        "B.LOCKO",
+        "S.SANE",
+        "L.KOLEOSHO",
+        "H.HARALDSSON",
+        "S.DIOP",
+        "M.IFNAOUI",
+        "E.NUAMAH",
+        "J.ORTEGA",
+        "P.MBOUP"
+      ],
+      "capitaine": null,
+      "coeff": 1
+    }
   }
 }
