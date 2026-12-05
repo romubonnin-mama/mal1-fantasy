@@ -3935,5 +3935,52 @@
         "full_match": true
       }
     }
+  },
+  "13": {
+    "ADRIEN": {
+      "A.HAKIMI": {
+        "absent": true
+      },
+      "V.VITINHA": {
+        "sort_a": 73
+      }
+    },
+    "ANTHONY": {
+      "W.PACHO": {
+        "entre_a": 81
+      },
+      "C.CASSERES": {
+        "full_match": true
+      }
+    },
+    "FAB": {
+      "W.ZAIRE-EMERY": {
+        "full_match": true
+      }
+    },
+    "FLORIAN": {
+      "T.JORGENSEN": {
+        "full_match": true
+      },
+      "C.TENGSTEDT": {
+        "full_match": true
+      }
+    },
+    "JEROME": {
+      "O.DEMBELE": {
+        "sort_a": 59
+      }
+    },
+    "MICKA": {
+      "A.DONNUM": {
+        "entre_a": 79
+      }
+    },
+    "ROMU": {
+      "M.SAFONOV": {
+        "full_match": true,
+        "cs": true
+      }
+    }
   }
 }

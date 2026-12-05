@@ -1690,6 +1690,108 @@
       ],
       "capitaine": null,
       "coeff": 1
+    },
+    "BASTIEN": {
+      "titulaires": [
+        "V.ALEXSANDRO",
+        "A.HARIT",
+        "T.WEAH",
+        "M.TALBI",
+        "M.UDOL",
+        "J.MAJA",
+        "E.LEPAUL",
+        "S.NANASI",
+        "M.LOPEZ",
+        "A.THOMASSON",
+        "E.SELVIK"
+      ],
+      "capitaine": null,
+      "coeff": 1
+    },
+    "FAB": {
+      "titulaires": [
+        "Y.DIOUF",
+        "Z.ATHEKAME",
+        "E.WAHI",
+        "L.SINAYOKO",
+        "L.AJORQUE",
+        "A.SEKO",
+        "M.NAGIDA",
+        "A.RICHARDSON",
+        "W.ZAIRE-EMERY",
+        "PE.HOJBJERG",
+        "G.HEIN"
+      ],
+      "capitaine": null,
+      "coeff": 1
+    },
+    "JEROME": {
+      "titulaires": [
+        "N.NGOY",
+        "J.MAKENGO",
+        "L.CAMARA",
+        "C.ARCHER",
+        "K.COULIBALY",
+        "E.DIER",
+        "O.DEMBELE",
+        "I.GANIOU",
+        "G.REYNA",
+        "L.HRADECKY",
+        "A.AIT-BOUDLAL"
+      ],
+      "capitaine": null,
+      "coeff": 1
+    },
+    "MICKA": {
+      "titulaires": [
+        "B.OZER",
+        "C.CRESSWELL",
+        "A.KOUASSI",
+        "K.DOUMBIA",
+        "H.ABDELLI",
+        "A.MILLE",
+        "V.VANDERSON",
+        "M.AMOURA",
+        "E.MBAPPE",
+        "A.GOUIRI",
+        "A.DONNUM"
+      ],
+      "capitaine": null,
+      "coeff": 1
+    },
+    "ADRIEN": {
+      "titulaires": [
+        "K.TRAPP",
+        "F.NAZINHO",
+        "A.HAKIMI",
+        "R.PERRAUD",
+        "M.SKORAS",
+        "V.VITINHA",
+        "R.FAIVRE",
+        "P.LEES-MELOU",
+        "H.MAGNETTI",
+        "F.THAUVIN",
+        "G.YASSINE"
+      ],
+      "capitaine": null,
+      "coeff": 1
+    },
+    "ANTHONY": {
+      "titulaires": [
+        "D.GREIF",
+        "N.AGUERD",
+        "K.LALA",
+        "W.PACHO",
+        "S.ABDULHAMID",
+        "I.KEBBAL",
+        "V.RONGIER",
+        "C.CASSERES",
+        "P.PAGIS",
+        "D.BAKWA",
+        "M.GODO"
+      ],
+      "capitaine": null,
+      "coeff": 1
     }
   }
 }
