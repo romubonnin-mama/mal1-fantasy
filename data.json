@@ -18,7 +18,7 @@
     {
       "rang": 4,
       "nom": "MICKA",
-      "pts": 437
+      "pts": 434
     },
     {
       "rang": 5,
@@ -38,7 +38,7 @@
     {
       "rang": 8,
       "nom": "JEROME",
-      "pts": 366
+      "pts": 369
     }
   ],
   "derniere_journee": 13,
@@ -49,8 +49,8 @@
     "BASTIEN": 36,
     "FAB": 33,
     "FLORIAN": 44,
-    "JEROME": 25,
-    "MICKA": 30,
+    "JEROME": 28,
+    "MICKA": 27,
     "ROMU": 26
   },
   "historique": {
@@ -180,8 +180,8 @@
       "BASTIEN": 36,
       "FAB": 33,
       "FLORIAN": 44,
-      "JEROME": 25,
-      "MICKA": 30,
+      "JEROME": 28,
+      "MICKA": 27,
       "ROMU": 26
     }
   },
@@ -64059,10 +64059,10 @@
           },
           {
             "nom": "N.NGOY",
-            "statut": "A",
+            "statut": "",
             "cap": "",
-            "tj": "0",
-            "tj_pts": 0,
+            "tj": "M",
+            "tj_pts": 3,
             "bm": {
               "val": 0,
               "pts": 0
@@ -64099,7 +64099,7 @@
               "val": 0,
               "pts": 0
             },
-            "pts": 0
+            "pts": 3
           }
         ],
         "M": [
@@ -64597,10 +64597,10 @@
           },
           {
             "nom": "A.KOUASSI",
-            "statut": "",
+            "statut": "A",
             "cap": "",
-            "tj": "M",
-            "tj_pts": 3,
+            "tj": "0",
+            "tj_pts": 0,
             "bm": {
               "val": 0,
               "pts": 0
@@ -64637,7 +64637,7 @@
               "val": 0,
               "pts": 0
             },
-            "pts": 3
+            "pts": 0
           },
           {
             "nom": "V.VANDERSON",
@@ -65927,7 +65927,7 @@
       },
       {
         "j": 13,
-        "pts": 437
+        "pts": 434
       }
     ],
     "ADRIEN": [
@@ -66143,7 +66143,7 @@
       },
       {
         "j": 13,
-        "pts": 366
+        "pts": 369
       }
     ]
   },

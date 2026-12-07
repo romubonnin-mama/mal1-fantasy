@@ -4052,7 +4052,7 @@
         "sort_a": 79
       },
       "A.KOUASSI": {
-        "full_match": true
+        "absent": true
       }
     },
     "FAB": {
@@ -4230,9 +4230,6 @@
       "K.COULIBALY": {
         "full_match": true
       },
-      "N.NGOY": {
-        "absent": true
-      },
       "G.REYNA": {
         "entre_a": 54
       },
@@ -4254,7 +4251,10 @@
         "goals": 1,
         "yellow_cards": true
       },
-      "A.AIT-BOUDLAL": {}
+      "A.AIT-BOUDLAL": {},
+      "N.NGOY": {
+        "full_match": true
+      }
     }
   }
 }
