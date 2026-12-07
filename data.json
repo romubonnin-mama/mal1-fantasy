@@ -3,32 +3,32 @@
     {
       "rang": 1,
       "nom": "FLORIAN",
-      "pts": 496
+      "pts": 498
     },
     {
       "rang": 2,
       "nom": "FAB",
-      "pts": 462
+      "pts": 461
     },
     {
       "rang": 3,
       "nom": "BASTIEN",
-      "pts": 451
+      "pts": 449
     },
     {
       "rang": 4,
       "nom": "MICKA",
-      "pts": 436
+      "pts": 437
     },
     {
       "rang": 5,
       "nom": "ADRIEN",
-      "pts": 427
+      "pts": 428
     },
     {
       "rang": 6,
       "nom": "ROMU",
-      "pts": 401
+      "pts": 400
     },
     {
       "rang": 7,
@@ -44,14 +44,14 @@
   "derniere_journee": 13,
   "journee_ouverte": 14,
   "scores_journee": {
-    "ADRIEN": 21,
+    "ADRIEN": 22,
     "ANTHONY": 26,
-    "BASTIEN": 38,
-    "FAB": 34,
-    "FLORIAN": 42,
+    "BASTIEN": 36,
+    "FAB": 33,
+    "FLORIAN": 44,
     "JEROME": 25,
-    "MICKA": 29,
-    "ROMU": 27
+    "MICKA": 30,
+    "ROMU": 26
   },
   "historique": {
     "1": {
@@ -175,14 +175,14 @@
       "ROMU": 29
     },
     "13": {
-      "ADRIEN": 21,
+      "ADRIEN": 22,
       "ANTHONY": 26,
-      "BASTIEN": 38,
-      "FAB": 34,
-      "FLORIAN": 42,
+      "BASTIEN": 36,
+      "FAB": 33,
+      "FLORIAN": 44,
       "JEROME": 25,
-      "MICKA": 29,
-      "ROMU": 27
+      "MICKA": 30,
+      "ROMU": 26
     }
   },
   "detail_journees": {
@@ -60770,8 +60770,8 @@
               "pts": 0
             },
             "cs": {
-              "val": 0,
-              "pts": 0
+              "val": 1,
+              "pts": 1
             },
             "pm": {
               "val": 0,
@@ -60793,7 +60793,7 @@
               "val": 0,
               "pts": 0
             },
-            "pts": 2
+            "pts": 3
           },
           {
             "nom": "A.HAKIMI",
@@ -62478,8 +62478,8 @@
               "pts": 0
             },
             "pd": {
-              "val": 1,
-              "pts": 2
+              "val": 0,
+              "pts": 0
             },
             "cj": {
               "val": 0,
@@ -62489,7 +62489,7 @@
               "val": 0,
               "pts": 0
             },
-            "pts": 9
+            "pts": 7
           },
           {
             "nom": "S.NANASI",
@@ -62816,8 +62816,8 @@
               "pts": 0
             },
             "be": {
-              "val": 0,
-              "pts": 0
+              "val": 3,
+              "pts": -1
             },
             "bcsc": {
               "val": 0,
@@ -62847,7 +62847,7 @@
               "val": 0,
               "pts": 0
             },
-            "pts": 3
+            "pts": 2
           }
         ],
         "M": [
@@ -63596,8 +63596,8 @@
               "pts": 0
             },
             "pd": {
-              "val": 0,
-              "pts": 0
+              "val": 1,
+              "pts": 2
             },
             "cj": {
               "val": 0,
@@ -63607,7 +63607,7 @@
               "val": 0,
               "pts": 0
             },
-            "pts": 3
+            "pts": 5
           },
           {
             "nom": "T.JORGENSEN",
@@ -64562,8 +64562,8 @@
               "pts": 0
             },
             "be": {
-              "val": 0,
-              "pts": 0
+              "val": 3,
+              "pts": -1
             },
             "bcsc": {
               "val": 0,
@@ -64593,14 +64593,14 @@
               "val": 0,
               "pts": 0
             },
-            "pts": 3
+            "pts": 2
           },
           {
             "nom": "A.KOUASSI",
-            "statut": "A",
+            "statut": "",
             "cap": "",
-            "tj": "0",
-            "tj_pts": 0,
+            "tj": "M",
+            "tj_pts": 3,
             "bm": {
               "val": 0,
               "pts": 0
@@ -64637,7 +64637,7 @@
               "val": 0,
               "pts": 0
             },
-            "pts": 0
+            "pts": 3
           },
           {
             "nom": "V.VANDERSON",
@@ -64940,14 +64940,14 @@
               "pts": 0
             },
             "cj": {
-              "val": 0,
-              "pts": 0
+              "val": 1,
+              "pts": -1
             },
             "cr": {
               "val": 0,
               "pts": 0
             },
-            "pts": 3
+            "pts": 2
           }
         ],
         "A": [
@@ -65346,14 +65346,14 @@
               "pts": 0
             },
             "cj": {
-              "val": 0,
-              "pts": 0
+              "val": 1,
+              "pts": -1
             },
             "cr": {
               "val": 0,
               "pts": 0
             },
-            "pts": 3
+            "pts": 2
           },
           {
             "nom": "H.HARALDSSON",
@@ -65765,7 +65765,7 @@
       },
       {
         "j": 13,
-        "pts": 496
+        "pts": 498
       }
     ],
     "FAB": [
@@ -65819,7 +65819,7 @@
       },
       {
         "j": 13,
-        "pts": 462
+        "pts": 461
       }
     ],
     "BASTIEN": [
@@ -65873,61 +65873,7 @@
       },
       {
         "j": 13,
-        "pts": 451
-      }
-    ],
-    "ADRIEN": [
-      {
-        "j": 1,
-        "pts": 38
-      },
-      {
-        "j": 2,
-        "pts": 78
-      },
-      {
-        "j": 3,
-        "pts": 109
-      },
-      {
-        "j": 4,
-        "pts": 141
-      },
-      {
-        "j": 5,
-        "pts": 170
-      },
-      {
-        "j": 6,
-        "pts": 201
-      },
-      {
-        "j": 7,
-        "pts": 234
-      },
-      {
-        "j": 8,
-        "pts": 259
-      },
-      {
-        "j": 9,
-        "pts": 315
-      },
-      {
-        "j": 10,
-        "pts": 345
-      },
-      {
-        "j": 11,
-        "pts": 372
-      },
-      {
-        "j": 12,
-        "pts": 406
-      },
-      {
-        "j": 13,
-        "pts": 427
+        "pts": 449
       }
     ],
     "MICKA": [
@@ -65981,7 +65927,61 @@
       },
       {
         "j": 13,
-        "pts": 436
+        "pts": 437
+      }
+    ],
+    "ADRIEN": [
+      {
+        "j": 1,
+        "pts": 38
+      },
+      {
+        "j": 2,
+        "pts": 78
+      },
+      {
+        "j": 3,
+        "pts": 109
+      },
+      {
+        "j": 4,
+        "pts": 141
+      },
+      {
+        "j": 5,
+        "pts": 170
+      },
+      {
+        "j": 6,
+        "pts": 201
+      },
+      {
+        "j": 7,
+        "pts": 234
+      },
+      {
+        "j": 8,
+        "pts": 259
+      },
+      {
+        "j": 9,
+        "pts": 315
+      },
+      {
+        "j": 10,
+        "pts": 345
+      },
+      {
+        "j": 11,
+        "pts": 372
+      },
+      {
+        "j": 12,
+        "pts": 406
+      },
+      {
+        "j": 13,
+        "pts": 428
       }
     ],
     "ROMU": [
@@ -66035,7 +66035,7 @@
       },
       {
         "j": 13,
-        "pts": 401
+        "pts": 400
       }
     ],
     "ANTHONY": [
@@ -66153,8 +66153,8 @@
     "pts": 56
   },
   "score_min": {
-    "manager": "ADRIEN",
-    "journee": 13,
-    "pts": 21
+    "manager": "FAB",
+    "journee": 11,
+    "pts": 22
   }
 }
