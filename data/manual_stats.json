@@ -4256,5 +4256,319 @@
         "full_match": true
       }
     }
+  },
+  "14": {
+    "ADRIEN": {
+      "R.FAIVRE": {
+        "absent": true
+      },
+      "P.LEES-MELOU": {
+        "sort_a": 77
+      },
+      "K.TRAPP": {
+        "full_match": true
+      },
+      "A.HAKIMI": {
+        "full_match": true,
+        "cs": true
+      },
+      "F.THAUVIN": {
+        "assists": 1,
+        "full_match": true
+      },
+      "M.SKORAS": {
+        "absent": true
+      },
+      "H.MAGNETTI": {
+        "full_match": true
+      },
+      "G.YASSINE": {
+        "sort_a": 87
+      },
+      "R.PERRAUD": {
+        "entre_a": 78
+      },
+      "F.NAZINHO": {
+        "entre_a": 56
+      },
+      "V.VITINHA": {
+        "sort_a": 76,
+        "goals": 1
+      }
+    },
+    "ANTHONY": {
+      "C.CASSERES": {
+        "full_match": true,
+        "yellow_cards": true
+      },
+      "P.PAGIS": {
+        "absent": true
+      },
+      "I.KEBBAL": {
+        "sort_a": 46
+      },
+      "W.PACHO": {
+        "full_match": true,
+        "cs": true
+      },
+      "S.ABDULHAMID": {
+        "sort_a": 80
+      },
+      "K.LALA": {
+        "entre_a": 74,
+        "yellow_cards": true
+      },
+      "M.GODO": {
+        "sort_a": 84
+      },
+      "D.BAKWA": {
+        "entre_a": 64
+      },
+      "V.RONGIER": {
+        "full_match": true
+      },
+      "N.AGUERD": {
+        "full_match": true
+      },
+      "D.GREIF": {
+        "full_match": true
+      }
+    },
+    "FLORIAN": {
+      "T.JORGENSEN": {
+        "sort_a": 1,
+        "yellow_cards": true
+      },
+      "C.TENGSTEDT": {
+        "full_match": true
+      },
+      "J.CLAUSS": {
+        "full_match": true,
+        "goals": 1
+      },
+      "L.MAFOUTA": {
+        "sort_a": 76
+      },
+      "B.VANDENBOOMEN": {
+        "full_match": true
+      },
+      "O.CAMARA": {
+        "full_match": true,
+        "cs": true
+      },
+      "Y.MVOGO": {
+        "full_match": true,
+        "cs": true
+      },
+      "S.SZYMANSKI": {
+        "full_match": true
+      },
+      "C.TOLISSO": {
+        "full_match": true
+      },
+      "M.NIAKHATE": {
+        "full_match": true
+      },
+      "I.PAIXAO": {
+        "full_match": true
+      }
+    },
+    "JEROME": {
+      "C.ARCHER": {
+        "full_match": true
+      },
+      "O.DEMBELE": {
+        "entre_a": 63
+      },
+      "I.GANIOU": {
+        "full_match": true,
+        "yellow_cards": true
+      },
+      "G.REYNA": {
+        "sort_a": 66
+      },
+      "K.COULIBALY": {
+        "full_match": true
+      },
+      "N.NGOY": {
+        "sort_a": 89,
+        "cs": true
+      },
+      "J.MAKENGO": {
+        "sort_a": 74
+      },
+      "L.HRADECKY": {
+        "full_match": true,
+        "be_malus": true
+      },
+      "E.DIER": {
+        "full_match": true,
+        "be_malus": true
+      },
+      "L.CAMARA": {
+        "sort_a": 56
+      },
+      "A.GOMES": {
+        "absent": true
+      }
+    },
+    "ROMU": {
+      "S.DIOP": {
+        "absent": true
+      },
+      "M.SAFONOV": {
+        "full_match": true,
+        "cs": true
+      },
+      "L.KOLEOSHO": {
+        "full_match": true
+      },
+      "M.IFNAOUI": {
+        "sort_a": 80
+      },
+      "P.MBOUP": {
+        "entre_a": 62
+      },
+      "B.LOCKO": {
+        "full_match": true,
+        "yellow_cards": true
+      },
+      "J.ORTEGA": {
+        "entre_a": 84
+      },
+      "H.HARALDSSON": {
+        "sort_a": 64
+      },
+      "S.SANE": {
+        "full_match": true,
+        "yellow_cards": true,
+        "be_malus": true
+      },
+      "A.VINICIUS": {
+        "full_match": true
+      },
+      "E.NUAMAH": {
+        "sort_a": 71
+      }
+    },
+    "MICKA": {
+      "N.MENDES": {
+        "entre_a": 63
+      },
+      "M.AMOURA": {
+        "sort_a": 71
+      },
+      "K.DOUMBIA": {
+        "entre_a": 74
+      },
+      "A.MILLE": {
+        "full_match": true,
+        "yellow_cards": true
+      },
+      "B.OZER": {
+        "full_match": true,
+        "cs": true
+      },
+      "A.KOUASSI": {
+        "entre_a": 63
+      },
+      "E.MBAPPE": {
+        "absent": true
+      },
+      "C.CRESSWELL": {
+        "absent": true
+      },
+      "V.VANDERSON": {
+        "absent": true
+      },
+      "A.GOUIRI": {
+        "full_match": true,
+        "goals": 1,
+        "pen_scored": 1
+      },
+      "H.ABDELLI": {
+        "full_match": true
+      }
+    },
+    "FAB": {
+      "L.SINAYOKO": {
+        "sort_a": 85
+      },
+      "W.ZAIRE-EMERY": {
+        "full_match": true
+      },
+      "Y.DIOUF": {
+        "full_match": true
+      },
+      "G.HEIN": {
+        "full_match": true
+      },
+      "E.WAHI": {
+        "full_match": true
+      },
+      "A.SEKO": {
+        "full_match": true
+      },
+      "L.AJORQUE": {
+        "full_match": true
+      },
+      "J.LEFORT": {
+        "full_match": true,
+        "yellow_cards": true,
+        "cs": true
+      },
+      "M.NAGIDA": {
+        "full_match": true,
+        "assists": 3
+      },
+      "PE.HOJBJERG": {
+        "full_match": true
+      },
+      "Z.ATHEKAME": {
+        "full_match": true,
+        "goals": 1
+      }
+    },
+    "BASTIEN": {
+      "M.LOPEZ": {
+        "full_match": true
+      },
+      "M.UDOL": {
+        "full_match": true
+      },
+      "J.MAJA": {
+        "goals": 1,
+        "sort_a": 77
+      },
+      "E.SELVIK": {
+        "full_match": true
+      },
+      "S.NANASI": {
+        "entre_a": 66
+      },
+      "V.ALEXSANDRO": {
+        "full_match": true,
+        "yellow_cards": true
+      },
+      "M.TALBI": {
+        "full_match": true,
+        "cs": true
+      },
+      "A.THOMASSON": {
+        "sort_a": 88,
+        "yellow_cards": true
+      },
+      "E.LEPAUL": {
+        "sort_a": 88,
+        "goals": 1,
+        "assists": 1
+      },
+      "A.HARIT": {
+        "sort_a": 88
+      },
+      "T.WEAH": {
+        "full_match": true
+      }
+    }
   }
 }
