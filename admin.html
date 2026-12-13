@@ -504,6 +504,7 @@ const API = window.location.origin + '/api';
 let ROSTER = {}, LINEUPS = {}, CORRECTIONS = {}, DATA = {}, MANUAL_STATS = {}, CLUBS = {}, PREV_LINEUPS = {}, CL_DATA = {}, JOKERS = [];
 let COMPO_PROPOSALS = {};   // propositions des managers (compo.html) pour currentJournee, non encore validées
 let PENDING_VALIDATION = new Set(); // managers dont la compo affichée vient d'une proposition, pas encore sauvegardée
+let INHERITED_LINEUPS = new Set(); // managers dont la compo affichée est reprise d'office de la journée précédente (pas encore sauvegardée)
 let VALIDATED_LINEUPS = {}; // snapshot de LINEUPS tel que sauvegardé en base, avant application des propositions (pour pouvoir "Refuser")
 
 function getLogoUrl(nom) {
@@ -692,6 +693,27 @@ async function rejectCompoProposal(manager) {
   renderLineups();
 }
 
+// Compo par défaut = celle de la journée précédente : tout manager sans compo
+// sauvegardée pour currentJournee reprend les titulaires de J-1 (limités aux
+// joueurs encore dans son effectif, cf. jokers). Capitaine jamais repris (un
+// joueur ne peut être capitaine qu'une fois par saison) et coeff remis à 1.
+// Une proposition envoyée par le manager (applyCompoProposals) passe ensuite
+// par-dessus, avec le badge "à valider" habituel ; "Refuser" ramène alors à
+// cette compo de J-1.
+function inheritPrevLineups() {
+  INHERITED_LINEUPS = new Set();
+  for (const manager of Object.keys(ROSTER)) {
+    if ((LINEUPS[manager]?.titulaires || []).length) continue;
+    const prev = (PREV_LINEUPS[manager]?.titulaires) || [];
+    if (!prev.length) continue;
+    const effectif = new Set(POSTE_ORDER.flatMap(p => ROSTER[manager][p] || []));
+    const titulaires = prev.filter(n => effectif.has(n));
+    if (!titulaires.length) continue;
+    LINEUPS[manager] = { titulaires, capitaine: null, coeff: 1 };
+    INHERITED_LINEUPS.add(manager);
+  }
+}
+
 async function loadJournee() {
   currentJournee = parseInt(document.getElementById('journeeInput').value) || 32;
   [LINEUPS, CORRECTIONS, MANUAL_STATS, PREV_LINEUPS] = await Promise.all([
@@ -701,6 +723,7 @@ async function loadJournee() {
     currentJournee > 1 ? api('GET', `/lineups/${currentJournee - 1}`) : Promise.resolve({}),
   ]);
 
+  inheritPrevLineups();
   VALIDATED_LINEUPS = JSON.parse(JSON.stringify(LINEUPS));
   await applyCompoProposals();
   renderLineups();
@@ -896,6 +919,7 @@ function renderLineups() {
     card.dataset.manager = manager;
 
     const isPending = PENDING_VALIDATION.has(manager);
+    const isInherited = !isPending && INHERITED_LINEUPS.has(manager);
     const proposedCap = (COMPO_PROPOSALS[manager] || {}).capitaine;
 
     const header = document.createElement('div');
@@ -909,6 +933,7 @@ function renderLineups() {
       <span class="titu-count ${isOk ? 'ok' : 'err'}" id="count-${manager}">${remplCount} rempl.</span>
       ${isPending ? `<span style="font-size:11px;color:#eab308;border:1px solid #eab308;border-radius:4px;padding:1px 6px">🟡 proposition manager — à valider</span>
       <button class="btn btn-subtle" style="font-size:11px;padding:2px 8px" onclick="rejectCompoProposal('${manager}')">✖ Refuser</button>` : ''}
+      ${isInherited ? `<span style="font-size:11px;color:var(--muted);border:1px solid var(--muted);border-radius:4px;padding:1px 6px" title="Aucune compo envoyée par le manager pour l'instant : compo de J${currentJournee - 1} reprise d'office (sans capitaine), à sauvegarder">↺ reprise de J${currentJournee - 1}</span>` : ''}
       <div style="flex-basis:100%;font-size:11px;color:var(--muted);margin-top:2px">
         Rang avant J${currentJournee} : <strong>${info.rang ?? '—'}</strong>
         ${isFirst
@@ -1075,6 +1100,7 @@ async function saveLineup() {
   try {
     await api('POST', `/lineups/${currentJournee}`, LINEUPS);
     PENDING_VALIDATION.clear();
+    INHERITED_LINEUPS.clear();
     toast(`✅ Compositions J${currentJournee} sauvegardées`);
     document.getElementById('lineup-status').textContent = 'Sauvegardé ✓';
     document.getElementById('lineup-status').className = 'save-status ok';
