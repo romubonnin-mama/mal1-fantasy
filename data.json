@@ -3,12 +3,12 @@
     {
       "rang": 1,
       "nom": "FLORIAN",
-      "pts": 534
+      "pts": 536
     },
     {
       "rang": 2,
       "nom": "FAB",
-      "pts": 503
+      "pts": 506
     },
     {
       "rang": 3,
@@ -18,7 +18,7 @@
     {
       "rang": 4,
       "nom": "MICKA",
-      "pts": 457
+      "pts": 464
     },
     {
       "rang": 5,
@@ -32,13 +32,13 @@
     },
     {
       "rang": 7,
-      "nom": "ANTHONY",
-      "pts": 406
+      "nom": "JEROME",
+      "pts": 413
     },
     {
       "rang": 8,
-      "nom": "JEROME",
-      "pts": 392
+      "nom": "ANTHONY",
+      "pts": 406
     }
   ],
   "derniere_journee": 14,
@@ -47,10 +47,10 @@
     "ADRIEN": 28,
     "ANTHONY": 24,
     "BASTIEN": 36,
-    "FAB": 42,
-    "FLORIAN": 36,
-    "JEROME": 23,
-    "MICKA": 23,
+    "FAB": 45,
+    "FLORIAN": 38,
+    "JEROME": 44,
+    "MICKA": 30,
     "ROMU": 24
   },
   "historique": {
@@ -188,10 +188,10 @@
       "ADRIEN": 28,
       "ANTHONY": 24,
       "BASTIEN": 36,
-      "FAB": 42,
-      "FLORIAN": 36,
-      "JEROME": 23,
-      "MICKA": 23,
+      "FAB": 45,
+      "FLORIAN": 38,
+      "JEROME": 44,
+      "MICKA": 30,
       "ROMU": 24
     }
   },
@@ -67756,8 +67756,8 @@
               "pts": 0
             },
             "cs": {
-              "val": 0,
-              "pts": 0
+              "val": 1,
+              "pts": 1
             },
             "pm": {
               "val": 0,
@@ -67779,7 +67779,7 @@
               "val": 0,
               "pts": 0
             },
-            "pts": 3
+            "pts": 4
           },
           {
             "nom": "R.NICOLAISEN",
@@ -68034,8 +68034,8 @@
               "pts": 0
             },
             "pd": {
-              "val": 0,
-              "pts": 0
+              "val": 1,
+              "pts": 2
             },
             "cj": {
               "val": 0,
@@ -68045,7 +68045,7 @@
               "val": 0,
               "pts": 0
             },
-            "pts": 3
+            "pts": 5
           },
           {
             "nom": "A.RICHARDSON",
@@ -68633,8 +68633,8 @@
             "nom": "T.JORGENSEN",
             "statut": "",
             "cap": "",
-            "tj": "1",
-            "tj_pts": 1,
+            "tj": "86",
+            "tj_pts": 3,
             "bm": {
               "val": 0,
               "pts": 0
@@ -68671,7 +68671,7 @@
               "val": 0,
               "pts": 0
             },
-            "pts": 0
+            "pts": 2
           }
         ],
         "A": [
@@ -69036,7 +69036,7 @@
           {
             "nom": "K.COULIBALY",
             "statut": "",
-            "cap": "",
+            "cap": "7",
             "tj": "M",
             "tj_pts": 3,
             "bm": {
@@ -69075,7 +69075,7 @@
               "val": 0,
               "pts": 0
             },
-            "pts": 3
+            "pts": 24
           },
           {
             "nom": "N.NGOY",
@@ -69484,7 +69484,7 @@
           {
             "nom": "B.OZER",
             "statut": "",
-            "cap": "",
+            "cap": "3",
             "tj": "M",
             "tj_pts": 3,
             "bm": {
@@ -69500,8 +69500,8 @@
               "pts": 0
             },
             "cs": {
-              "val": 1,
-              "pts": 2
+              "val": 0,
+              "pts": 0
             },
             "pm": {
               "val": 0,
@@ -69523,7 +69523,7 @@
               "val": 0,
               "pts": 0
             },
-            "pts": 5
+            "pts": 12
           }
         ],
         "D": [
@@ -70789,7 +70789,7 @@
       },
       {
         "j": 14,
-        "pts": 534
+        "pts": 536
       }
     ],
     "FAB": [
@@ -70847,7 +70847,7 @@
       },
       {
         "j": 14,
-        "pts": 503
+        "pts": 506
       }
     ],
     "BASTIEN": [
@@ -70963,7 +70963,7 @@
       },
       {
         "j": 14,
-        "pts": 457
+        "pts": 464
       }
     ],
     "ADRIEN": [
@@ -71195,7 +71195,7 @@
       },
       {
         "j": 14,
-        "pts": 392
+        "pts": 413
       }
     ]
   },
