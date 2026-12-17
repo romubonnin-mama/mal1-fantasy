@@ -302,110 +302,142 @@
           "vainqueur": "MICKA"
         }
       ]
+    },
+    "14": {
+      "matches": [
+        {
+          "a": "ADRIEN",
+          "b": "BASTIEN",
+          "pts_a": 28,
+          "pts_b": 36,
+          "vainqueur": "BASTIEN"
+        },
+        {
+          "a": "ANTHONY",
+          "b": "FAB",
+          "pts_a": 24,
+          "pts_b": 45,
+          "vainqueur": "FAB"
+        },
+        {
+          "a": "FLORIAN",
+          "b": "ROMU",
+          "pts_a": 38,
+          "pts_b": 24,
+          "vainqueur": "FLORIAN"
+        },
+        {
+          "a": "JEROME",
+          "b": "MICKA",
+          "pts_a": 23,
+          "pts_b": 21,
+          "vainqueur": "JEROME"
+        }
+      ]
     }
   },
   "classement_poule": [
     {
       "nom": "FLORIAN",
-      "pts": 13,
-      "v": 4,
+      "pts": 16,
+      "v": 5,
       "n": 1,
       "d": 0,
-      "diff_h2h": 23,
-      "bm": 9,
+      "diff_h2h": 37,
+      "bm": 10,
       "pd": 4,
-      "cs": 9,
+      "cs": 11,
       "cr": 0,
-      "cj": 8
+      "cj": 9
+    },
+    {
+      "nom": "FAB",
+      "pts": 12,
+      "v": 4,
+      "n": 0,
+      "d": 2,
+      "diff_h2h": 27,
+      "bm": 8,
+      "pd": 7,
+      "cs": 9,
+      "cr": 2,
+      "cj": 12
+    },
+    {
+      "nom": "BASTIEN",
+      "pts": 10,
+      "v": 3,
+      "n": 1,
+      "d": 2,
+      "diff_h2h": 9,
+      "bm": 10,
+      "pd": 4,
+      "cs": 6,
+      "cr": 1,
+      "cj": 6
     },
     {
       "nom": "ANTHONY",
       "pts": 10,
       "v": 3,
       "n": 1,
-      "d": 1,
-      "diff_h2h": 3,
+      "d": 2,
+      "diff_h2h": -18,
       "bm": 2,
       "pd": 4,
-      "cs": 8,
+      "cs": 9,
       "cr": 0,
-      "cj": 4
-    },
-    {
-      "nom": "FAB",
-      "pts": 9,
-      "v": 3,
-      "n": 0,
-      "d": 2,
-      "diff_h2h": 6,
-      "bm": 7,
-      "pd": 3,
-      "cs": 7,
-      "cr": 2,
-      "cj": 11
+      "cj": 6
     },
     {
       "nom": "MICKA",
       "pts": 9,
       "v": 3,
       "n": 0,
-      "d": 2,
-      "diff_h2h": 4,
-      "bm": 5,
+      "d": 3,
+      "diff_h2h": 2,
+      "bm": 6,
       "pd": 7,
       "cs": 8,
       "cr": 0,
-      "cj": 13
-    },
-    {
-      "nom": "BASTIEN",
-      "pts": 7,
-      "v": 2,
-      "n": 1,
-      "d": 2,
-      "diff_h2h": 1,
-      "bm": 8,
-      "pd": 3,
-      "cs": 5,
-      "cr": 1,
-      "cj": 4
+      "cj": 14
     },
     {
       "nom": "JEROME",
-      "pts": 5,
-      "v": 1,
+      "pts": 8,
+      "v": 2,
       "n": 2,
       "d": 2,
-      "diff_h2h": 0,
+      "diff_h2h": 2,
       "bm": 6,
       "pd": 6,
-      "cs": 2,
+      "cs": 3,
       "cr": 0,
-      "cj": 8
+      "cj": 9
     },
     {
       "nom": "ROMU",
       "pts": 3,
       "v": 1,
       "n": 0,
-      "d": 4,
-      "diff_h2h": -21,
+      "d": 5,
+      "diff_h2h": -35,
       "bm": 4,
       "pd": 1,
-      "cs": 7,
+      "cs": 8,
       "cr": 0,
-      "cj": 7
+      "cj": 9
     },
     {
       "nom": "ADRIEN",
       "pts": 1,
       "v": 0,
       "n": 1,
-      "d": 4,
-      "diff_h2h": -16,
-      "bm": 3,
-      "pd": 7,
-      "cs": 6,
+      "d": 5,
+      "diff_h2h": -24,
+      "bm": 4,
+      "pd": 8,
+      "cs": 7,
       "cr": 0,
       "cj": 11
     }
