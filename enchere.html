@@ -691,7 +691,7 @@ function renderAllSquads(round) {
     });
   };
 
-  let html = `<div style="font-weight:700;font-size:14px;margin-bottom:10px">Équipes acquises</div>`;
+  let html = `<div style="font-weight:700;font-size:14px;margin-bottom:4px">Équipes actuelles</div>${VALEUR_LEGENDE}`;
   html += '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px">';
 
   Object.keys(allMgrSquads).sort().forEach(mgr => {
@@ -703,7 +703,7 @@ function renderAllSquads(round) {
           <span style="width:16px;height:16px;border-radius:50%;background:${R_POSTE_BG[p]};color:${R_POSTE_FG[p]};font-size:7px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0">${p}</span>
           <span style="flex:1;font-size:11px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(j.nom)}</span>
           <span style="font-size:10px;color:var(--text2);display:inline-flex;align-items:center;gap:2px">${clubLogoHtml(j.club,12)}${esc(j.club)}</span>
-          <span style="font-size:11px;font-weight:700;color:var(--accent);flex-shrink:0;margin-left:2px">${j.mise}p</span>
+          ${valeurBadge(j)}
         </div>`
       )
     ).join('');
@@ -1079,7 +1079,7 @@ async function loadResults() {
 
   const hasSquads = Object.values(mgrSquads).some(j => j.length > 0);
   if (hasSquads) {
-    html += `<div style="font-weight:700;font-size:14px;margin:20px 0 10px">Effectifs acquis</div>`;
+    html += `<div style="font-weight:700;font-size:14px;margin:20px 0 4px">Effectifs actuels</div>${VALEUR_LEGENDE}`;
     html += '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px">';
 
     [...allMgrs].sort().forEach(mgr => {
@@ -1096,7 +1096,7 @@ async function loadResults() {
             <span style="width:18px;height:18px;border-radius:50%;background:${R_POSTE_BG[p]};color:${R_POSTE_FG[p]};font-size:8px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">${p}</span>
             <span style="flex:1;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(j.nom)}</span>
             <span style="font-size:11px;color:var(--text2);display:inline-flex;align-items:center;gap:3px">${clubLogoHtml(j.club,13)}${esc(j.club)}</span>
-            <span style="font-size:11px;font-weight:700;color:var(--accent);flex-shrink:0;margin-left:2px">${j.mise}p</span>
+            ${valeurBadge(j)}
           </div>`
         )
       ).join('');
@@ -1116,6 +1116,18 @@ async function loadResults() {
 
   container.innerHTML = html;
 }
+
+// Valeur de libération d'un joueur (règlement §2.4) : sa mise aux enchères, ou 0 s'il
+// a été acquis par joker (champ origine:'joker' posé par l'outil Jokers de l'admin).
+const JOKER_LABELS = { saison:'saison', mercato_ete:"mercato d'été", gardien:'gardien', bonus:'bonus', capitaine:'capitaine', gratuit:'gratuit' };
+function valeurBadge(j) {
+  if (j.origine === 'joker') {
+    const t = JOKER_LABELS[j.joker_type] || j.joker_type || '';
+    return `<span title="Acquis par joker${t ? ' ' + esc(t) : ''} : rapporte 0 pt s'il est libéré au mercato d'hiver" style="font-size:10px;font-weight:700;color:var(--text2);background:rgba(255,255,255,.06);border-radius:4px;padding:1px 5px;flex-shrink:0;margin-left:2px;white-space:nowrap">🃏 0p</span>`;
+  }
+  return `<span title="Mise aux enchères : points récupérés s'il est libéré au mercato d'hiver" style="font-size:11px;font-weight:700;color:var(--accent);flex-shrink:0;margin-left:2px">${j.mise}p</span>`;
+}
+const VALEUR_LEGENDE = `<div style="font-size:11px;color:var(--text2);margin-bottom:10px">Valeur affichée = points récupérés si le joueur est libéré au mercato d'hiver · <b>Xp</b> = mise gagnée aux enchères · <b>🃏 0p</b> = acquis par joker</div>`;
 
 function pad(n) { return String(n).padStart(2, '0'); }
 function esc(s) {

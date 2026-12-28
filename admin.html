@@ -1660,7 +1660,7 @@ async function applyJoker() {
   // que les deux sources divergent à nouveau.
   let outPlayerCaptured;
   try {
-    outPlayerCaptured = await window.jokerApplyFirestore(outManager, outNom, outPoste, inNom, inPoste, inClub);
+    outPlayerCaptured = await window.jokerApplyFirestore(outManager, outNom, outPoste, inNom, inPoste, inClub, type);
   } catch (e) {
     toast('❌ ' + e.message, 'err');
     return;
@@ -2588,6 +2588,7 @@ init().catch(e => {
       <div style="font-weight:700;font-size:13px">Budgets & effectifs managers</div>
       <div style="display:flex;gap:8px">
         <button class="btn btn-subtle" id="enc-sync-roster-btn" style="font-size:12px;padding:5px 12px" title="Régénère data/roster.json depuis les effectifs Firestore (managers.joueurs)">📥 Synchro roster.json</button>
+        <button class="btn btn-subtle" id="enc-fix-joker-btn" style="font-size:12px;padding:5px 12px" title="Met à 0 pt la valeur des joueurs acquis par joker (règlement §2.4) — sans toucher aux effectifs ni aux budgets">🃏 Valeurs jokers</button>
         <button class="btn btn-subtle" id="enc-recalc-btn" style="font-size:12px;padding:5px 12px" title="Recalcule les budgets depuis les résultats stockés">🔄 Recalculer</button>
       </div>
     </div>
@@ -3305,8 +3306,7 @@ async function saveAttributions() {
     const baseJoueurs = (existing.joueurs || []).filter(j => !oldWonIds.has(j.id));
     // Rajouter les joueurs selon nouvelle attribution
     const joueurs = [...baseJoueurs, ...wonInRound[nom]];
-    const totalWon = joueurs.reduce((s, j) => s + (j.mise || 0), 0);
-    const budget_restant = (existing.budget_max || 140) - totalWon;
+    const budget_restant = budgetRestantFor(existing, joueurs, existing.budget_max);
     batch.set(doc(db, 'managers', nom), { ...existing, joueurs, budget_restant });
   });
 
@@ -3360,7 +3360,9 @@ function renderEncBudgets() {
           <span style="width:14px;height:14px;border-radius:50%;background:${bg};color:${fg};font-size:7px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0">${p}</span>
           <span style="flex:1;font-size:11px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(j.nom)}</span>
           ${attrLogoHtml(j.club||'')}<span style="font-size:10px;color:var(--muted);flex-shrink:0">${esc(j.club||'')}</span>
-          <span style="font-size:10px;font-weight:700;color:var(--accent);flex-shrink:0;margin-left:2px">${j.mise}p</span>
+          ${j.origine === 'joker'
+            ? `<span style="font-size:10px;font-weight:700;color:var(--muted);flex-shrink:0;margin-left:2px" title="Acquis par joker${j.joker_type ? ' (' + esc(j.joker_type) + ')' : ''} : vaut 0 pt au mercato d'hiver">🃏 0p</span>`
+            : `<span style="font-size:10px;font-weight:700;color:var(--accent);flex-shrink:0;margin-left:2px" title="Mise aux enchères d'été : points récupérés en cas de libération">${j.mise}p</span>`}
           <button onclick="removeJoueur('${nom}','${jKey}')" style="background:none;border:none;color:var(--red);cursor:pointer;font-size:12px;padding:0 2px;line-height:1;flex-shrink:0" title="Retirer ce joueur">✕</button>
         </div>`;
       })
@@ -3381,6 +3383,15 @@ function renderEncBudgets() {
   }).join('');
 }
 
+// budget_restant = budget_max - somme des mises gagnées aux enchères d'été. Dès qu'un
+// joker a été joué (joueur origine:'joker', mise 0), les joueurs sortis ne sont plus
+// dans la liste : recalculer fausserait le budget → on garde la valeur figée.
+function budgetRestantFor(existing, joueurs, budget_max) {
+  if ((joueurs || []).some(j => j.origine === 'joker')) return existing.budget_restant ?? 0;
+  return (budget_max || 140) - (joueurs || []).reduce((s, j) => s + (j.mise || 0), 0);
+}
+window.budgetRestantFor = budgetRestantFor;
+
 // ── Retirer un joueur de l'effectif d'un manager ──────────
 window.removeJoueur = async function(nom, jKeyEncoded) {
   const j = JSON.parse(decodeURIComponent(jKeyEncoded));
@@ -3390,8 +3401,7 @@ window.removeJoueur = async function(nom, jKeyEncoded) {
   const joueurs = (existing.joueurs || []).filter(x =>
     !(x.nom === j.nom && x.club === j.club && x.poste === j.poste)
   );
-  const totalWon = joueurs.reduce((s, x) => s + (x.mise || 0), 0);
-  const budget_restant = (existing.budget_max || 140) - totalWon;
+  const budget_restant = budgetRestantFor(existing, joueurs, existing.budget_max);
 
   await setDoc(doc(db, 'managers', nom), { ...existing, joueurs, budget_restant });
   mgrDocs[nom] = { ...existing, joueurs, budget_restant };
@@ -3405,7 +3415,7 @@ window.removeJoueur = async function(nom, jKeyEncoded) {
 // jamais dans "Ma Compo". Ces deux fonctions tiennent Firestore synchronisé en
 // même temps que roster.json, appelées depuis applyJoker()/editJoker() (script
 // principal) via window.*.
-window.jokerApplyFirestore = async function(manager, outNom, outPoste, inNom, inPoste, inClub) {
+window.jokerApplyFirestore = async function(manager, outNom, outPoste, inNom, inPoste, inClub, jokerType) {
   let mgrDoc = mgrDocs[manager];
   if (!mgrDoc) {
     const snap = await getDoc(doc(db, 'managers', manager));
@@ -3420,7 +3430,10 @@ window.jokerApplyFirestore = async function(manager, outNom, outPoste, inNom, in
   const newJoueurs = joueurs.slice();
   newJoueurs.splice(outIdx, 1, {
     id: `${inNom.toLowerCase()}__${inClub.toLowerCase()}__${inPoste}`,
-    nom: inNom, club: inClub, poste: inPoste, mise: outPlayer.mise || 0,
+    // Règlement §2.4 : un joueur acquis par joker vaut 0 pt de mise (il ne rapporte
+    // rien s'il est libéré au mercato d'hiver). Il n'hérite PAS de la mise du joueur sorti.
+    nom: inNom, club: inClub, poste: inPoste, mise: 0,
+    origine: 'joker', joker_type: jokerType || '', joker_date: new Date().toISOString(),
   });
   await setDoc(doc(db, 'managers', manager), { ...mgrDoc, joueurs: newJoueurs });
   mgrDocs[manager] = { ...mgrDoc, joueurs: newJoueurs };
@@ -3499,11 +3512,65 @@ document.getElementById('enc-sync-roster-btn').addEventListener('click', async (
   btn.disabled = false; btn.textContent = '📥 Synchro roster.json';
 });
 
+// ── Valeurs jokers (règlement §2.4) ───────────────────────
+// Jusqu'au 28/12/2026, un joueur IN par joker héritait de la mise du joueur OUT.
+// Ce bouton remet chaque joueur à sa vraie valeur : sa mise s'il a été gagné aux
+// enchères par ce manager (resultats Firestore), sinon 0 + origine 'joker' s'il
+// figure comme joueur IN dans l'historique des jokers. Effectifs et budgets intacts.
+document.getElementById('enc-fix-joker-btn').addEventListener('click', async () => {
+  const btn = document.getElementById('enc-fix-joker-btn');
+  btn.disabled = true; btn.textContent = '⏳…';
+  try {
+    const won = {}; // `${mgr}__${NOM}` -> mise du tour le plus récent
+    for (let r = 1; r <= 20; r++) {
+      const snap = await getDoc(doc(db, 'resultats', String(r)));
+      if (!snap.exists()) continue;
+      Object.values(snap.data()).forEach(e => {
+        if (e.statut === 'won' && e.vainqueur) won[`${e.vainqueur}__${(e.nom || '').toUpperCase()}`] = e.bids?.[e.vainqueur] ?? e.max_bid ?? 0;
+      });
+    }
+    const jokerIn = {};
+    (JOKERS || []).forEach(j => { jokerIn[`${j.manager}__${(j.in?.nom || '').toUpperCase()}`] = j; });
+
+    await loadEncBudgets();
+    const updates = {}, lignes = [];
+    MANAGERS.forEach(m => {
+      const d = mgrDocs[m]; if (!d) return;
+      let changed = false;
+      const joueurs = (d.joueurs || []).map(p => {
+        const k = `${m}__${(p.nom || '').toUpperCase()}`;
+        if (k in won || !jokerIn[k]) return p;
+        if (p.origine === 'joker' && (p.mise || 0) === 0) return p;
+        changed = true;
+        lignes.push(`${m} — ${p.nom} : ${p.mise || 0}p → 🃏 0p`);
+        return { ...p, mise: 0, origine: 'joker', joker_type: jokerIn[k].type || '', joker_date: jokerIn[k].date || '' };
+      });
+      if (changed) updates[m] = joueurs;
+    });
+
+    if (!lignes.length) { alert('✓ Rien à corriger : toutes les valeurs sont déjà justes.'); return; }
+    const apercu = lignes.slice(0, 25).join('\n') + (lignes.length > 25 ? `\n… et ${lignes.length - 25} autre(s)` : '');
+    if (!confirm(`${lignes.length} joueur(s) acquis par joker vont passer à 0 pt :\n\n${apercu}\n\nEffectifs et budgets ne changent pas. Appliquer ?`)) return;
+
+    const batch = writeBatch(db);
+    Object.entries(updates).forEach(([m, joueurs]) => batch.update(doc(db, 'managers', m), { joueurs }));
+    await batch.commit();
+    await loadEncBudgets();
+    renderEncBudgets();
+    alert(`✓ ${lignes.length} valeur(s) corrigée(s).`);
+  } catch (e) {
+    alert('❌ Erreur : ' + e.message);
+  } finally {
+    btn.disabled = false; btn.textContent = '🃏 Valeurs jokers';
+  }
+});
+
 // ── Recalcul budgets depuis résultats ─────────────────────
 document.getElementById('enc-recalc-btn').addEventListener('click', async () => {
   const lastRound = (encConfig.round || 1) - 1;
   if (lastRound < 1) { alert('Aucun tour compilé.'); return; }
   if (!confirm(`Recalculer les budgets de tous les managers depuis les résultats T1→T${lastRound} ?\nLes valeurs actuelles seront écrasées.`)) return;
+  if ((JOKERS || []).length && !confirm(`⚠️ ${JOKERS.length} joker(s) ont déjà été joués cette saison.\nCe recalcul reconstruit les effectifs UNIQUEMENT depuis les enchères : tous les joueurs pris par joker disparaîtraient et les joueurs sortis reviendraient.\n\nÀ n'utiliser que pendant les enchères d'été. Continuer quand même ?`)) return;
 
   const btn = document.getElementById('enc-recalc-btn');
   btn.disabled = true; btn.textContent = '⏳…';
@@ -3548,8 +3615,7 @@ document.getElementById('enc-recalc-btn').addEventListener('click', async () => 
       return true;
     });
 
-    const totalWon = joueurs.reduce((s, j) => s + (j.mise || 0), 0);
-    const budget_restant = budget_max - totalWon;
+    const budget_restant = budget_max - joueurs.reduce((s, j) => s + (j.mise || 0), 0);
     const jokers_bonus = Math.min(3, Math.floor((140 - budget_max) / 10));
     const existing = mgrDocs[nom] || {};
     batch.set(doc(db, 'managers', nom), { ...existing, budget_max, budget_restant, joueurs, jokers_bonus });
@@ -3910,8 +3976,7 @@ async function compileRound(round) {
     }
 
     // budget_restant = budget_max - somme de toutes les mises gagnées
-    const totalWon = joueurs.reduce((s, j) => s + (j.mise || 0), 0);
-    const budget_restant = budget_max - totalWon;
+    const budget_restant = budgetRestantFor(existing, joueurs, budget_max);
 
     // Jokers bonus (tour 1 uniquement)
     const jokers_bonus = round === 1
@@ -4008,8 +4073,7 @@ async function resetCompilation(round) {
     const joueurs = (existing.joueurs || []).filter(j => !wonInRound[nom].includes(j.id));
     const budget_max = round === 1 ? undefined : existing.budget_max;
     const jokers_bonus = round === 1 ? undefined : existing.jokers_bonus;
-    const totalWon = joueurs.reduce((s, j) => s + (j.mise || 0), 0);
-    const budget_restant = (budget_max || 140) - totalWon;
+    const budget_restant = budgetRestantFor(existing, joueurs, budget_max);
 
     const update = { ...existing, joueurs, budget_restant };
     if (round === 1) { delete update.budget_max; delete update.jokers_bonus; }
