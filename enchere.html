@@ -92,6 +92,17 @@ select:focus,input:focus{outline:none;border-color:var(--accent)}
 .field-input{background:var(--bg);border:1px solid var(--border);color:var(--text);padding:8px 10px;border-radius:6px;font-size:13px;font-family:'Inter',sans-serif;width:100%}
 .field-input:focus{outline:none;border-color:var(--accent)}
 .mise-input{width:70px;background:var(--bg);border:1px solid var(--border);color:var(--text);padding:8px 6px;border-radius:6px;font-size:13px;text-align:center}
+
+/* Mercato d'hiver (config/enchere.mode === 'hiver') */
+.hiver-only{display:none}
+body.mode-hiver .hiver-only{display:block}
+body.mode-hiver .ete-only{display:none!important}
+.lib-row{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--border);font-size:13px;cursor:pointer}
+.lib-row:last-child{border-bottom:none}
+.lib-row.sel{background:rgba(239,68,68,.08)}
+.lib-row.disabled{opacity:.4;cursor:not-allowed}
+.lib-row input{width:18px;height:18px;accent-color:var(--red);flex-shrink:0}
+.h-step{font-size:11px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.5px}
 </style>
 </head>
 <body>
@@ -204,7 +215,7 @@ select:focus,input:focus{outline:none;border-color:var(--accent)}
 <!-- MAIN -->
 <div class="page" id="page-main">
 
-  <div class="stats-row">
+  <div class="stats-row ete-only">
     <div class="stat-box"><div class="stat-val" id="s-budget">140</div><div class="stat-lbl">Pts restants</div></div>
     <div class="stat-box"><div class="stat-val" id="s-mises">0</div><div class="stat-lbl">Pts misés</div></div>
     <div class="stat-box"><div class="stat-val" id="s-count">0</div><div class="stat-lbl">Joueurs</div></div>
@@ -219,13 +230,13 @@ select:focus,input:focus{outline:none;border-color:var(--accent)}
     </div>
   </div>
 
-  <div class="tabs">
+  <div class="tabs ete-only">
     <div class="tab active" data-tab="bids">Mes mises</div>
     <div class="tab" data-tab="results">Résultats</div>
   </div>
 
   <!-- Tab: MES MISES -->
-  <div id="tab-bids">
+  <div id="tab-bids" class="ete-only">
 
     <!-- Vue soumis -->
     <div id="view-submitted" style="display:none">
@@ -289,9 +300,82 @@ select:focus,input:focus{outline:none;border-color:var(--accent)}
   </div>
 
   <!-- Tab: RÉSULTATS -->
-  <div id="tab-results" style="display:none">
+  <div id="tab-results" class="ete-only" style="display:none">
     <div id="results-container">
       <div class="empty">Les résultats apparaîtront après la compilation du tour.</div>
+    </div>
+  </div>
+
+  <!-- ═══ MERCATO D'HIVER ═══ -->
+  <div id="hiver-zone" class="hiver-only">
+    <div class="stats-row">
+      <div class="stat-box"><div class="stat-val" id="h-s-budget">0</div><div class="stat-lbl">Pts dispo</div></div>
+      <div class="stat-box"><div class="stat-val" id="h-s-mises">0</div><div class="stat-lbl">Pts misés</div></div>
+      <div class="stat-box"><div class="stat-val" id="h-s-places">0</div><div class="stat-lbl">Cibles / places</div></div>
+      <div class="stat-box"><div class="stat-val" id="h-s-remp">0/3</div><div class="stat-lbl">Remplacements</div></div>
+    </div>
+    <div class="tabs">
+      <div class="tab active" data-htab="mercato">Mon mercato</div>
+      <div class="tab" data-htab="results">Résultats</div>
+    </div>
+
+    <div id="htab-mercato">
+      <div id="h-view-submitted" style="display:none">
+        <div class="big-ok">
+          <div class="big-check">✅</div>
+          <div style="font-size:17px;font-weight:700;color:var(--accent);margin-bottom:4px">Mercato envoyé !</div>
+          <div style="font-size:12px;color:var(--text2);margin-bottom:12px">Tu peux modifier jusqu'à la deadline.</div>
+          <div id="h-submitted-summary" style="text-align:left;font-size:12px;margin-bottom:14px"></div>
+          <button class="btn btn-subtle" id="h-btn-reopen">Modifier</button>
+        </div>
+      </div>
+
+      <div id="h-view-form">
+        <div id="h-budget-explain" class="card" style="padding:12px 16px;font-size:12px;line-height:1.6"></div>
+
+        <div class="card">
+          <div class="card-hd">
+            <div class="card-title">① Joueurs à libérer</div>
+            <div style="font-size:11px;color:var(--text2)" id="h-lib-count"></div>
+          </div>
+          <div style="padding:8px 16px 4px;font-size:11px;color:var(--text2)">Coche les joueurs que tu libères. Tu récupères leur valeur (🃏 = 0 pt). <b style="color:var(--red)">Un joueur libéré est perdu, même si tu ne gagnes aucune enchère.</b></div>
+          <div style="padding:0 16px 6px" id="h-lib-list"></div>
+        </div>
+
+        <div class="add-form">
+          <div class="h-step" style="margin-bottom:10px">② Joueurs visés</div>
+          <div class="add-form-grid">
+            <input class="field-input" type="text" id="h-nom" placeholder="Ex: J.CLAUSS" maxlength="20" autocomplete="off" autocorrect="off" spellcheck="false">
+            <select class="field-input" id="h-club"><option value="">— Club —</option></select>
+            <select class="field-input" id="h-poste"><option value="G">G</option><option value="D">D</option><option value="M">M</option><option value="A">A</option></select>
+            <input class="mise-input" type="number" id="h-mise" min="1" value="1" placeholder="Pts">
+          </div>
+          <div style="font-size:11px;color:var(--text2);margin-bottom:8px">1 joueur visé par place libérée · 1 pt minimum par mise · pas obligé de tout miser</div>
+          <button class="btn btn-primary" id="h-btn-add" style="width:100%">+ Ajouter à ma liste</button>
+          <div id="h-add-err" style="font-size:12px;color:var(--red);margin-top:6px;display:none"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-hd">
+            <div class="card-title">Ma liste (<span id="h-bid-count">0</span>)</div>
+            <div style="font-size:12px;color:var(--accent);font-weight:700"><span id="h-remaining">0</span> pts restants</div>
+          </div>
+          <div style="padding:0 16px" id="h-bid-list"><div class="empty">Aucun joueur visé</div></div>
+        </div>
+
+        <div id="h-alerts"></div>
+        <div style="display:flex;gap:8px;margin-bottom:4px">
+          <button class="btn btn-subtle" id="h-btn-save" style="flex:1">💾 Sauvegarder</button>
+          <button class="btn btn-primary" id="h-btn-submit" style="flex:2">Envoyer mon mercato</button>
+        </div>
+        <div id="h-draft-status" style="font-size:11px;color:var(--text2);text-align:right;min-height:16px"></div>
+      </div>
+
+      <div id="h-squads" style="margin-top:14px"></div>
+    </div>
+
+    <div id="htab-results" style="display:none">
+      <div id="h-results-container"><div class="empty">Chargement…</div></div>
     </div>
   </div>
 
@@ -518,28 +602,30 @@ document.getElementById('login-btn').addEventListener('click', async () => {
 async function loadConfig() {
   const snap = await getDoc(doc(db, 'config', 'enchere'));
   CONFIG = snap.exists() ? snap.data() : { round: 1, actif: false };
-  document.getElementById('header-round').textContent = 'Tour ' + (CONFIG.round || 1);
+  document.getElementById('header-round').textContent = headerLabel();
 }
 
 async function loadClubs() {
   const snap = await getDoc(doc(db, 'config', 'clubs'));
   const clubs = snap.exists() ? (snap.data().list || []) : [];
-  const sel = document.getElementById('p-club');
-  sel.innerHTML = '<option value="">— Club —</option>';
-  clubs.sort().forEach(c => {
-    const opt = document.createElement('option');
-    opt.value = c; opt.textContent = c;
-    sel.appendChild(opt);
+  ['p-club', 'h-club'].forEach(id => {
+    const sel = document.getElementById(id);
+    sel.innerHTML = '<option value="">— Club —</option>';
+    [...clubs].sort().forEach(c => {
+      const opt = document.createElement('option');
+      opt.value = c; opt.textContent = c;
+      sel.appendChild(opt);
+    });
   });
 }
 
 function watchConfig() {
   onSnapshot(doc(db, 'config', 'enchere'), async snap => {
     if (!snap.exists()) return;
-    const prev = CONFIG.round;
+    const prev = CONFIG.round, prevMode = CONFIG.mode;
     CONFIG = snap.data();
-    document.getElementById('header-round').textContent = 'Tour ' + (CONFIG.round || 1);
-    if (CONFIG.round !== prev) {
+    document.getElementById('header-round').textContent = headerLabel();
+    if (CONFIG.round !== prev || CONFIG.mode !== prevMode) {
       myBids = [];
       submitted = false;
       showForm();
@@ -550,6 +636,8 @@ function watchConfig() {
 }
 
 async function loadMyBids() {
+  applyMode();
+  if (isHiver()) { await loadHiver(); return; }
   const round = CONFIG.round || 1;
   // Recharger les données manager + tous les effectifs
   const [mgrSnap, allSnaps] = await Promise.all([
@@ -960,10 +1048,10 @@ function showForm() {
 }
 
 // ── Tabs ───────────────────────────────────────────────────
-document.querySelectorAll('.tab').forEach(tab => {
+document.querySelectorAll('.tab[data-tab]').forEach(tab => {
   tab.addEventListener('click', () => {
     const t = tab.dataset.tab;
-    document.querySelectorAll('.tab').forEach(x => x.classList.toggle('active', x === tab));
+    document.querySelectorAll('.tab[data-tab]').forEach(x => x.classList.toggle('active', x === tab));
     document.getElementById('tab-bids').style.display    = t === 'bids'    ? 'block' : 'none';
     document.getElementById('tab-results').style.display = t === 'results' ? 'block' : 'none';
     if (t === 'results') loadResults();
@@ -1115,6 +1203,337 @@ async function loadResults() {
   }
 
   container.innerHTML = html;
+}
+
+// ══════════════════════════════════════════════════════════════════════
+// MERCATO D'HIVER (règlement §2.4) — actif quand config/enchere.mode === 'hiver'
+// Firestore :
+//   managers/{NOM}.hiver = { pts_classement, liberes:[{nom,club,poste,valeur,round,motif}],
+//                            gagnes:[{nom,club,poste,mise,round}] }
+//   soumissions/H{tour}_{NOM} = { manager, round, mode:'hiver', liberes:[…], bids:[…], submitted, total }
+//   resultats/H{tour} = { joueurs:{pid:{nom,club,poste,statut,vainqueur,bids,max_bid}}, liberes:{NOM:[…]} }
+// Budget = points classement fin J17 + valeurs libérées − mises gagnées (conservé d'un tour à l'autre).
+// Max 3 remplacements (départs réels inclus, à 0 pt). 1 joueur visé par place libre (effectif 14).
+// ══════════════════════════════════════════════════════════════════════
+const H_MAX_REMP = 3, H_EFFECTIF = 14;
+const H = { lib: new Set(), bids: [], submitted: false, prevRes: {} };
+let hDraftTimer = null;
+
+function isHiver() { return CONFIG.mode === 'hiver'; }
+function headerLabel() {
+  return isHiver()
+    ? `Mercato d'hiver · Tour ${CONFIG.round || 1}/${CONFIG.total_rounds || 5}`
+    : 'Tour ' + (CONFIG.round || 1);
+}
+function applyMode() { document.body.classList.toggle('mode-hiver', isHiver()); }
+const hKey = p => `${(p.nom||'').trim().toLowerCase()}__${(p.club||'').trim().toLowerCase()}__${p.poste}`;
+const hNomKey = p => `${(p.nom||'').trim().toUpperCase()}__${p.poste}`;
+const hValeur = p => p.origine === 'joker' ? 0 : (p.mise || 0);
+function hInfo(d) {
+  const h = (d && d.hiver) || {};
+  const liberes = h.liberes || [], gagnes = h.gagnes || [];
+  const pts = (h.pts_classement ?? null);
+  const recup = liberes.reduce((s, x) => s + (x.valeur || 0), 0);
+  const depense = gagnes.reduce((s, x) => s + (x.mise || 0), 0);
+  return { pts, liberes, gagnes, recup, depense, base: (pts || 0) + recup - depense, remp: liberes.length };
+}
+function hSquad(d) {
+  const seen = new Set();
+  return ((d && d.joueurs) || []).filter(j => { const k = hNomKey(j); if (seen.has(k)) return false; seen.add(k); return true; });
+}
+function hDeadlinePassed() { return CONFIG.deadline ? new Date() > new Date(CONFIG.deadline) : false; }
+
+async function loadHiver() {
+  const round = CONFIG.round || 1;
+  const [mgrSnap, allSnaps, subSnap] = await Promise.all([
+    getDoc(doc(db, 'managers', MGR)),
+    getDocs(collection(db, 'managers')),
+    getDoc(doc(db, 'soumissions', `H${round}_${MGR}`)),
+  ]);
+  if (mgrSnap.exists()) MGR_DATA = mgrSnap.data();
+  allMgrSquads = {};
+  allSnaps.forEach(d => { allMgrSquads[d.id] = d.data(); });
+  H.prevRes = {};
+  if (round > 1) {
+    const r = await getDoc(doc(db, 'resultats', `H${round - 1}`));
+    if (r.exists()) H.prevRes = r.data().joueurs || {};
+  }
+  const squadKeys = new Set(hSquad(MGR_DATA).map(hNomKey));
+  if (subSnap.exists()) {
+    const d = subSnap.data();
+    H.lib = new Set((d.liberes || []).map(hNomKey).filter(k => squadKeys.has(k)));
+    H.bids = d.bids || [];
+    H.submitted = !!d.submitted;
+  } else {
+    H.lib = new Set(); H.bids = []; H.submitted = false;
+    // Tour 2+ : reprendre les cibles non obtenues du tour précédent (égalités, ratés) encore libres
+    if (round > 1) {
+      const prev = await getDoc(doc(db, 'soumissions', `H${round - 1}_${MGR}`));
+      if (prev.exists()) {
+        const owned = new Set(Object.values(allMgrSquads).flatMap(d => hSquad(d).map(hNomKey)));
+        H.bids = (prev.data().bids || [])
+          .filter(b => !owned.has(hNomKey(b)) && H.prevRes[hKey(b)]?.statut !== 'won')
+          .map(b => ({ ...b }));
+      }
+    }
+  }
+  renderHiver();
+}
+
+function hState() {
+  const info = hInfo(MGR_DATA);
+  const squad = hSquad(MGR_DATA);
+  const libPlayers = squad.filter(j => H.lib.has(hNomKey(j)));
+  const libValeur = libPlayers.reduce((s, j) => s + hValeur(j), 0);
+  const budget = info.base + libValeur;
+  const used = H.bids.reduce((s, b) => s + (b.mise || 0), 0);
+  const places = H_EFFECTIF - squad.length + libPlayers.length;
+  const rempTotal = info.remp + libPlayers.length;
+  // Contrôles
+  const errors = [], warns = [];
+  if (used > budget) errors.push(`Budget dépassé de ${used - budget} pt(s).`);
+  if (H.bids.length > places) errors.push(`${H.bids.length} joueur(s) visé(s) pour ${places} place(s) libre(s) : libère un joueur de plus ou retire une cible.`);
+  if (rempTotal > H_MAX_REMP) errors.push(`Maximum ${H_MAX_REMP} remplacements sur tout le mercato d'hiver (départs inclus).`);
+  const mine = new Set(squad.filter(j => !H.lib.has(hNomKey(j))).map(hNomKey));
+  const libKeys = new Set(libPlayers.map(hNomKey));
+  H.bids.forEach(b => {
+    const k = hNomKey(b);
+    if (mine.has(k)) errors.push(`${b.nom} est déjà dans ton effectif.`);
+    else if (libKeys.has(k)) errors.push(`${b.nom} : tu ne peux pas viser un joueur que tu libères.`);
+    else {
+      const owner = Object.keys(allMgrSquads).find(m => m !== MGR && hSquad(allMgrSquads[m]).some(j => hNomKey(j) === k));
+      if (owner) warns.push(`${b.nom} appartient à ${owner} : enchère valable seulement s'il le libère ce tour-ci.`);
+    }
+  });
+  // Même club au même poste (règlement §1.1) dans l'effectif après mercato
+  const after = [...squad.filter(j => !H.lib.has(hNomKey(j))), ...H.bids];
+  const seenCP = {};
+  after.forEach(j => {
+    const k = `${(j.club||'').toLowerCase()}__${j.poste}`;
+    if (seenCP[k]) warns.push(`Deux ${j.poste} de ${j.club} (${seenCP[k]} et ${j.nom}) : interdit si les deux restent dans ton équipe.`);
+    else seenCP[k] = j.nom;
+  });
+  const n = p => after.filter(j => j.poste === p).length;
+  if (n('G') < 1 || n('D') < 3 || n('M') < 3 || n('A') < 1)
+    warns.push(`Après ce mercato tu aurais ${n('G')} G / ${n('D')} D / ${n('M')} M / ${n('A')} A : il faut au moins 1 G, 3 D, 3 M et 1 A pour aligner 11 joueurs.`);
+  return { info, squad, libPlayers, libValeur, budget, used, remaining: budget - used, places, rempTotal, errors, warns };
+}
+
+function renderHiver() {
+  const st = hState();
+  const { info, squad } = st;
+  document.getElementById('h-s-budget').textContent = st.remaining;
+  document.getElementById('h-s-mises').textContent = st.used;
+  document.getElementById('h-s-places').textContent = `${H.bids.length}/${st.places}`;
+  document.getElementById('h-s-remp').textContent = `${st.rempTotal}/${H_MAX_REMP}`;
+  document.getElementById('h-remaining').textContent = st.remaining;
+  document.getElementById('h-bid-count').textContent = H.bids.length;
+
+  const ptsTxt = info.pts === null
+    ? `<span style="color:var(--yellow)">en attente (fin de la J17)</span>`
+    : `<b>${info.pts}</b>`;
+  document.getElementById('h-budget-explain').innerHTML = `
+    <div class="h-step" style="margin-bottom:6px">Mes points de mise</div>
+    Classement fin J17 : ${ptsTxt} pt(s)<br>
+    ${info.recup ? `+ joueurs libérés aux tours précédents : <b>${info.recup}</b><br>` : ''}
+    ${info.depense ? `− joueurs gagnés aux tours précédents : <b>${info.depense}</b><br>` : ''}
+    ${st.libValeur || st.libPlayers.length ? `+ joueurs libérés ce tour : <b>${st.libValeur}</b><br>` : ''}
+    <span style="color:var(--accent);font-weight:700">= ${st.budget} pt(s) disponibles</span>
+    <div style="color:var(--text2);font-size:11px;margin-top:4px">Les points non dépensés sont conservés pour les tours suivants. Ton budget reste secret pour les autres coachs.</div>`;
+
+  // ① Libérations
+  const remLeft = H_MAX_REMP - info.remp;
+  document.getElementById('h-lib-count').textContent = `${st.libPlayers.length} libéré(s) · ${Math.max(0, remLeft - st.libPlayers.length)} remplacement(s) encore possible(s)`;
+  const libList = document.getElementById('h-lib-list');
+  libList.innerHTML = squad.length ? R_POSTE_ORDER.flatMap(p => squad.filter(j => j.poste === p).map(j => {
+    const k = hNomKey(j), sel = H.lib.has(k);
+    const dis = !sel && st.libPlayers.length >= remLeft;
+    const cls = { G:'pg', D:'pd', M:'pm', A:'pa' }[p];
+    return `<label class="lib-row${sel ? ' sel' : ''}${dis ? ' disabled' : ''}" style="text-transform:none;letter-spacing:0;margin:0;color:var(--text);font-weight:400">
+      <input type="checkbox" data-lib="${esc(k)}" ${sel ? 'checked' : ''} ${dis ? 'disabled' : ''}>
+      <span class="poste-badge ${cls}">${p}</span>
+      <span style="flex:1;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(j.nom)}</span>
+      <span style="font-size:11px;color:var(--text2);display:inline-flex;align-items:center;gap:3px">${clubLogoHtml(j.club,13)}${esc(j.club)}</span>
+      ${valeurBadge(j)}
+    </label>`;
+  })).join('') : '<div class="empty">Effectif vide</div>';
+  libList.querySelectorAll('[data-lib]').forEach(cb => cb.addEventListener('change', () => {
+    cb.checked ? H.lib.add(cb.dataset.lib) : H.lib.delete(cb.dataset.lib);
+    renderHiver(); hScheduleDraft();
+  }));
+  if (info.liberes.length) {
+    libList.innerHTML += `<div style="font-size:11px;color:var(--text2);padding:6px 0">Déjà sortis cet hiver : ${info.liberes.map(x => `${esc(x.nom)} (${x.motif === 'depart' ? 'départ' : x.valeur + 'p'})`).join(', ')}</div>`;
+  }
+
+  // ② Liste des cibles
+  const bl = document.getElementById('h-bid-list');
+  bl.innerHTML = H.bids.length ? H.bids.map((b, i) => {
+    const cls = { G:'pg', D:'pd', M:'pm', A:'pa' }[b.poste] || '';
+    const pr = H.prevRes[hKey(b)];
+    const badge = pr ? (pr.statut === 'tied'
+      ? `<span style="font-size:10px;background:rgba(245,158,11,.15);color:#f59e0b;border-radius:4px;padding:1px 5px">= Égalité au tour précédent</span>`
+      : `<span style="font-size:10px;background:rgba(239,68,68,.15);color:#ef4444;border-radius:4px;padding:1px 5px">✗ Raté au tour précédent</span>`) : '';
+    return `<div class="bid-row">
+      <span class="poste-badge ${cls}">${b.poste}</span>
+      <div style="flex:1;min-width:0">
+        <div style="font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(b.nom)}</div>
+        <div style="font-size:11px;color:var(--text2);display:flex;align-items:center;gap:4px;flex-wrap:wrap">${clubLogoHtml(b.club,14)}${esc(b.club)} ${badge}</div>
+      </div>
+      <input class="mise-input" type="number" min="1" value="${b.mise}" data-hidx="${i}" style="width:60px"><span style="font-size:11px;color:var(--text2)">pts</span>
+      <button class="btn btn-danger btn-sm" data-hrm="${i}">✕</button>
+    </div>`;
+  }).join('') : '<div class="empty">Aucun joueur visé</div>';
+  bl.querySelectorAll('[data-hrm]').forEach(btn => btn.addEventListener('click', () => {
+    H.bids.splice(parseInt(btn.dataset.hrm), 1); renderHiver(); hScheduleDraft();
+  }));
+  bl.querySelectorAll('[data-hidx]').forEach(inp => inp.addEventListener('change', () => {
+    H.bids[parseInt(inp.dataset.hidx)].mise = Math.max(1, parseInt(inp.value) || 1); renderHiver(); hScheduleDraft();
+  }));
+
+  // Alertes + bouton
+  let al = st.errors.map(e => `<div class="alert alert-danger">${esc(e)}</div>`).join('')
+         + st.warns.map(w => `<div class="alert alert-warn">⚠️ ${esc(w)}</div>`).join('');
+  const hasAction = H.bids.length || st.libPlayers.length;
+  if (!st.errors.length && hasAction)
+    al += `<div class="alert alert-ok">✓ Prêt à envoyer — ${st.libPlayers.length} libéré(s), ${H.bids.length} cible(s), ${st.remaining} pt(s) conservés.</div>`;
+  if (!CONFIG.actif) al += `<div class="alert alert-warn">Les enchères ne sont pas ouvertes pour le moment.</div>`;
+  else if (hDeadlinePassed()) al += `<div class="alert alert-warn">La deadline est passée : le mercato de ce tour est verrouillé.</div>`;
+  document.getElementById('h-alerts').innerHTML = al;
+  document.getElementById('h-btn-submit').disabled = !(hasAction && !st.errors.length && CONFIG.actif && !hDeadlinePassed());
+
+  // Vue envoyée
+  document.getElementById('h-view-submitted').style.display = H.submitted ? 'block' : 'none';
+  document.getElementById('h-view-form').style.display = H.submitted ? 'none' : 'block';
+  document.getElementById('header-status').textContent = H.submitted ? '✓ Mercato envoyé' : '';
+  if (H.submitted) {
+    document.getElementById('h-submitted-summary').innerHTML =
+      `<div><b>Libérés :</b> ${st.libPlayers.map(j => `${esc(j.nom)} (${hValeur(j)}p)`).join(', ') || 'aucun'}</div>
+       <div><b>Visés :</b> ${H.bids.map(b => `${esc(b.nom)} ${esc(b.club)} (${b.mise}p)`).join(', ') || 'aucun'}</div>
+       <div style="color:var(--text2)">${st.remaining} pt(s) conservés</div>`;
+  }
+  renderHiverSquads();
+}
+
+function renderHiverSquads() {
+  const el = document.getElementById('h-squads');
+  let html = `<div style="font-weight:700;font-size:14px;margin-bottom:4px">Équipes actuelles</div>${VALEUR_LEGENDE}`;
+  html += '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px">';
+  Object.keys(allMgrSquads).sort().forEach(mgr => {
+    const d = allMgrSquads[mgr], squad = hSquad(d), isMe = mgr === MGR, info = hInfo(d);
+    const rows = R_POSTE_ORDER.flatMap(p => squad.filter(j => j.poste === p).map(j =>
+      `<div style="display:flex;align-items:center;gap:5px;padding:3px 0;border-bottom:1px solid rgba(255,255,255,.04)">
+        <span style="width:16px;height:16px;border-radius:50%;background:${R_POSTE_BG[p]};color:${R_POSTE_FG[p]};font-size:7px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0">${p}</span>
+        <span style="flex:1;font-size:11px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(j.nom)}${j.origine === 'enchere_hiver' ? ' ❄️' : ''}</span>
+        <span style="font-size:10px;color:var(--text2);display:inline-flex;align-items:center;gap:2px">${clubLogoHtml(j.club,12)}${esc(j.club)}</span>
+        ${valeurBadge(j)}
+      </div>`)).join('');
+    html += `<div style="background:var(--surface);border:1px solid ${isMe ? 'var(--accent)' : 'var(--border)'};border-radius:8px;padding:10px 12px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+        <div style="font-weight:700;font-size:13px;color:${mgrColor(mgr)}">${esc(mgr)}${isMe ? ' 👤' : ''}</div>
+        <div style="font-size:11px;color:var(--text2)">${squad.length}/${H_EFFECTIF} · ${info.remp}/${H_MAX_REMP} rempl.</div>
+      </div>${rows || '<div style="font-size:11px;color:var(--text2)">Aucun joueur</div>'}</div>`;
+  });
+  el.innerHTML = html + '</div><div style="font-size:11px;color:var(--text2);margin-top:6px">❄️ = acquis au mercato d\'hiver</div>';
+}
+
+async function hSaveDraft(submit = false) {
+  if (!MGR || !isHiver()) return;
+  const round = CONFIG.round || 1;
+  const st = hState();
+  await setDoc(doc(db, 'soumissions', `H${round}_${MGR}`), {
+    manager: MGR, round, mode: 'hiver',
+    liberes: st.libPlayers.map(j => ({ nom: j.nom, club: j.club, poste: j.poste, valeur: hValeur(j) })),
+    bids: H.bids, submitted: submit || H.submitted, total: st.used,
+    timestamp: new Date().toISOString()
+  });
+  const el = document.getElementById('h-draft-status');
+  if (el && !submit) { el.textContent = '💾 Brouillon sauvegardé'; clearTimeout(el._t); el._t = setTimeout(() => el.textContent = '', 3000); }
+}
+function hScheduleDraft() {
+  if (H.submitted) return;
+  const el = document.getElementById('h-draft-status');
+  if (el) el.textContent = 'Sauvegarde…';
+  clearTimeout(hDraftTimer);
+  hDraftTimer = setTimeout(() => hSaveDraft(false), 800);
+}
+
+document.getElementById('h-nom').addEventListener('input', function() {
+  const pos = this.selectionStart; this.value = this.value.toUpperCase(); this.setSelectionRange(pos, pos);
+});
+document.getElementById('h-mise').addEventListener('keydown', e => { if (e.key === 'Enter') document.getElementById('h-btn-add').click(); });
+document.getElementById('h-btn-add').addEventListener('click', () => {
+  const nom = document.getElementById('h-nom').value.trim();
+  const club = document.getElementById('h-club').value.trim();
+  const poste = document.getElementById('h-poste').value;
+  const mise = Math.max(1, parseInt(document.getElementById('h-mise').value) || 1);
+  const err = document.getElementById('h-add-err');
+  const fail = t => { err.textContent = t; err.style.display = 'block'; };
+  if (!nom || !club) return fail(nom ? 'Choisis un club dans la liste.' : 'Nom et club obligatoires.');
+  if (!/^[A-Z]{1,3}\.[A-Z][A-Z'\-]*$/.test(nom)) return fail('Format requis : initiale + point + nom — ex: J.CLAUSS ou JP.KRASSO');
+  if (H.bids.some(b => hNomKey(b) === `${nom}__${poste}`)) return fail(`${nom} est déjà dans ta liste.`);
+  if (H.bids.some(b => b.club.toLowerCase() === club.toLowerCase() && b.poste === poste)) return fail(`Tu vises déjà un ${poste} de ${club}.`);
+  const st = hState();
+  if (H.bids.length >= st.places) return fail(`Aucune place libre : coche d'abord un joueur à libérer (1 joueur visé par place).`);
+  if (st.used + mise > st.budget) return fail(`Budget insuffisant — il te reste ${st.budget - st.used} pt(s).`);
+  err.style.display = 'none';
+  H.bids.push({ nom, club, poste, mise });
+  document.getElementById('h-nom').value = ''; document.getElementById('h-club').value = ''; document.getElementById('h-mise').value = '1';
+  renderHiver(); hScheduleDraft();
+});
+document.getElementById('h-btn-save').addEventListener('click', () => hSaveDraft(false));
+document.getElementById('h-btn-submit').addEventListener('click', async () => {
+  document.querySelectorAll('#h-bid-list [data-hidx]').forEach(inp => {
+    const i = parseInt(inp.dataset.hidx); if (H.bids[i]) H.bids[i].mise = Math.max(1, parseInt(inp.value) || 1);
+  });
+  const st = hState();
+  if (st.errors.length) { renderHiver(); return; }
+  if (hDeadlinePassed()) { alert('La deadline est passée, le mercato est verrouillé.'); return; }
+  if (st.libPlayers.length && !confirm(`Tu libères ${st.libPlayers.map(j => j.nom).join(', ')}.\nUn joueur libéré est perdu même si tu ne gagnes aucune enchère. Confirmer l'envoi ?`)) return;
+  clearTimeout(hDraftTimer);
+  await hSaveDraft(true);
+  H.submitted = true;
+  renderHiver();
+});
+document.getElementById('h-btn-reopen').addEventListener('click', async () => {
+  if (hDeadlinePassed()) { alert('La deadline est passée, le mercato est verrouillé.'); return; }
+  H.submitted = false;
+  await hSaveDraft(false);
+  renderHiver();
+});
+document.querySelectorAll('.tab[data-htab]').forEach(tab => tab.addEventListener('click', () => {
+  const t = tab.dataset.htab;
+  document.querySelectorAll('.tab[data-htab]').forEach(x => x.classList.toggle('active', x === tab));
+  document.getElementById('htab-mercato').style.display = t === 'mercato' ? 'block' : 'none';
+  document.getElementById('htab-results').style.display = t === 'results' ? 'block' : 'none';
+  if (t === 'results') loadHiverResults();
+}));
+
+async function loadHiverResults() {
+  const round = CONFIG.round || 1;
+  const box = document.getElementById('h-results-container');
+  if (round <= 1) { box.innerHTML = '<div class="empty">Les résultats du 1er tour d\'hiver apparaîtront après la compilation.</div>'; return; }
+  const snaps = await Promise.all(Array.from({ length: round - 1 }, (_, i) => getDoc(doc(db, 'resultats', `H${i + 1}`))));
+  let html = '';
+  snaps.map((s, i) => [i + 1, s]).reverse().forEach(([r, s]) => {
+    if (!s.exists()) return;
+    const d = s.data(), joueurs = Object.values(d.joueurs || {}), liberes = d.liberes || {};
+    html += `<div style="font-weight:700;font-size:14px;margin:6px 0 10px">Tour ${r} d'hiver</div>`;
+    const libLines = Object.keys(liberes).sort().filter(m => liberes[m].length).map(m =>
+      `<div style="font-size:12px;padding:2px 0"><b style="color:${mgrColor(m)}">${esc(m)}</b> : ${liberes[m].map(x => `${esc(x.nom)} (${x.valeur}p)`).join(', ')}</div>`).join('');
+    html += `<div class="card" style="padding:10px 14px"><div class="h-step" style="margin-bottom:6px">Joueurs libérés</div>${libLines || '<div style="font-size:12px;color:var(--text2)">Aucun</div>'}</div>`;
+    const rows = R_POSTE_ORDER.flatMap(p => joueurs.filter(j => j.poste === p).map(j => {
+      const lbl = j.statut === 'won' ? `<span style="color:var(--accent)">✓ ${esc(j.vainqueur)}</span>`
+        : j.statut === 'tied' ? '<span style="color:#f59e0b">= Remis en jeu</span>'
+        : '<span style="color:#ef4444">✗ Non attribué</span>';
+      const bids = Object.entries(j.bids || {}).sort((a, b) => b[1] - a[1]).map(([m, v]) => `${esc(m)} ${v}p`).join(' · ');
+      return `<div style="display:flex;align-items:center;gap:6px;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.04);font-size:12px">
+        <span style="width:18px;height:18px;border-radius:50%;background:${R_POSTE_BG[p]};color:${R_POSTE_FG[p]};font-size:8px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">${p}</span>
+        <div style="flex:1;min-width:0"><div style="font-weight:600">${esc(j.nom)} <span style="color:var(--text2);font-weight:400">${esc(j.club)}</span></div>
+        <div style="font-size:11px;color:var(--text2)">${bids}</div></div><div style="font-size:11px;flex-shrink:0">${lbl}</div></div>`;
+    })).join('');
+    html += `<div class="card" style="padding:10px 14px"><div class="h-step" style="margin-bottom:6px">Enchères</div>${rows || '<div style="font-size:12px;color:var(--text2)">Aucune enchère</div>'}</div>`;
+  });
+  box.innerHTML = html || '<div class="empty">Pas encore de résultats.</div>';
 }
 
 // Valeur de libération d'un joueur (règlement §2.4) : sa mise aux enchères, ou 0 s'il

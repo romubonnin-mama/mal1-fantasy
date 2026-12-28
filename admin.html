@@ -2535,6 +2535,18 @@ init().catch(e => {
     </div>
   </div>
 
+  <!-- MERCATO D'HIVER (règlement §2.4) -->
+  <div id="hiv-panel" style="background:var(--surface);border:1px solid #60a5fa;border-radius:10px;overflow:hidden;margin-bottom:20px">
+    <div style="padding:10px 16px;background:var(--surface2);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+      <div style="font-weight:700;font-size:13px">❄️ Mercato d'hiver <span id="hiv-mode-label" style="font-weight:400;color:var(--muted)"></span></div>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-subtle" id="hiv-refresh" style="font-size:12px;padding:5px 12px">🔄 Actualiser</button>
+        <button class="btn btn-subtle" id="hiv-toggle-mode" style="font-size:12px;padding:5px 12px"></button>
+      </div>
+    </div>
+    <div id="hiv-body" style="padding:14px 16px"></div>
+  </div>
+
   <!-- SUIVI SOUMISSIONS -->
   <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:20px">
     <div style="padding:10px 16px;background:var(--surface2);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between">
@@ -2709,6 +2721,7 @@ async function initEnchere() {
   await renderCompileSection();
   await renderAttributions();
   await loadBidHistory();
+  await renderHiver();
   document.getElementById('enc-suivi-round').textContent = encConfig.round || 1;
   document.getElementById('enc-compile-round').textContent = encConfig.round || 1;
 }
@@ -2718,6 +2731,7 @@ async function loadEncConfig() {
   const snap = await getDoc(doc(db, 'config', 'enchere'));
   encConfig = snap.exists() ? snap.data() : { round: 1, actif: false };
   document.getElementById('enc-round').value = encConfig.round || 1;
+  document.getElementById('enc-total-rounds').value = encConfig.total_rounds || 5;
   document.getElementById('enc-actif').checked = encConfig.actif || false;
   if (encConfig.deadline) {
     // Convert ISO to datetime-local format
@@ -2733,13 +2747,15 @@ document.getElementById('enc-save-config').addEventListener('click', async () =>
   const dlRaw   = document.getElementById('enc-deadline').value;
   const deadline = dlRaw ? new Date(dlRaw).toISOString() : null;
 
-  encConfig = { ...encConfig, round, actif, deadline };
+  const total_rounds = parseInt(document.getElementById('enc-total-rounds').value) || 5;
+  encConfig = { ...encConfig, round, actif, deadline, total_rounds };
   await setDoc(doc(db, 'config', 'enchere'), encConfig);
   document.getElementById('enc-config-status').textContent = '✓ Config sauvegardée';
   document.getElementById('enc-suivi-round').textContent = round;
   document.getElementById('enc-compile-round').textContent = round;
   setTimeout(() => document.getElementById('enc-config-status').textContent = '', 3000);
   await renderCompileSection();
+  if (window.renderHiver) await window.renderHiver();
 });
 
 // ── Managers CRUD ─────────────────────────────────────────
@@ -2978,6 +2994,7 @@ async function refreshSubmissions() {
 document.getElementById('enc-refresh-bids').addEventListener('click', refreshSubmissions);
 
 document.getElementById('enc-delete-all-bids').addEventListener('click', async () => {
+  if (encConfig.mode === 'hiver') { alert("Mode mercato d'hiver actif : cet outil des enchères d'été est désactivé (utilise la vignette ❄️ Mercato d'hiver)."); return; }
   if (!confirm('Supprimer TOUTES les soumissions de tous les managers (tous les tours) ?\n\nCette action est irréversible.')) return;
   if (!confirm('Confirmation finale — effacer définitivement toutes les listes de mises ?')) return;
 
@@ -3512,6 +3529,302 @@ document.getElementById('enc-sync-roster-btn').addEventListener('click', async (
   btn.disabled = false; btn.textContent = '📥 Synchro roster.json';
 });
 
+// ══════════════════════════════════════════════════════════════════════
+// ❄️ MERCATO D'HIVER (règlement §2.4) — même modèle de données que enchere.html :
+//   config/enchere.mode = 'hiver' (round 1..total_rounds, deadline, actif)
+//   managers/{NOM}.hiver = { pts_classement, liberes:[…], gagnes:[…] }
+//   soumissions/H{tour}_{NOM}, resultats/H{tour} = { joueurs, liberes, avant, compiled_at }
+// Règles validées par l'admin le 28/12/2026 : points = classement fin J17 (1er 1 … 8e 15),
+// points conservés d'un tour à l'autre, départ réel = compte dans les 3 remplacements à 0 pt,
+// 1 joueur visé par place libre (effectif 14).
+// ══════════════════════════════════════════════════════════════════════
+const HV_MAX_REMP = 3, HV_EFFECTIF = 14;
+const hvNomKey = p => `${(p.nom||'').trim().toUpperCase()}__${p.poste}`;
+const hvPid = p => `${(p.nom||'').trim().toLowerCase()}__${(p.club||'').trim().toLowerCase()}__${p.poste}`;
+const hvValeur = p => p.origine === 'joker' ? 0 : (p.mise || 0);
+const hvClone = o => JSON.parse(JSON.stringify(o || {}));
+function hvInfo(d) {
+  const h = (d && d.hiver) || {};
+  const liberes = h.liberes || [], gagnes = h.gagnes || [];
+  const pts = h.pts_classement ?? null;
+  return { pts, liberes, gagnes, remp: liberes.length,
+    base: (pts || 0) + liberes.reduce((s, x) => s + (x.valeur || 0), 0) - gagnes.reduce((s, x) => s + (x.mise || 0), 0) };
+}
+function hvDeadlinePassed() { return encConfig.deadline ? new Date() > new Date(encConfig.deadline) : false; }
+
+// Classement fin J17 depuis data.json (evolution = cumul par journée)
+function hvClassementJ17() {
+  const evo = (typeof DATA !== 'undefined' && DATA && DATA.evolution) || {};
+  const rows = Object.entries(evo).map(([m, arr]) => {
+    const e17 = (arr || []).find(x => x.j === 17);
+    const last = (arr || []).reduce((a, x) => (!a || x.j > a.j) ? x : a, null);
+    return { m, pts: e17 ? e17.pts : (last ? last.pts : 0), j: e17 ? 17 : (last ? last.j : 0) };
+  }).sort((a, b) => b.pts - a.pts);
+  rows.forEach((r, i) => { r.rang = i + 1; r.ptsMise = 2 * (i + 1) - 1; });
+  const provisoire = !rows.length || rows.some(r => r.j !== 17);
+  const egalites = rows.filter((r, i) => i && rows[i - 1].pts === r.pts).map(r => r.m);
+  return { rows, provisoire, egalites, j: rows.length ? Math.max(...rows.map(r => r.j)) : 0 };
+}
+
+// Plan de compilation (sert à l'aperçu ET à la compilation) — ne touche à rien.
+function hvPlan(subs, docs, round) {
+  const newDocs = {}, logs = [], liberesRound = {}, entries = {};
+  Object.keys(docs).forEach(m => {
+    newDocs[m] = { joueurs: hvClone(docs[m].joueurs || []), hiver: { pts_classement: null, liberes: [], gagnes: [], ...hvClone(docs[m].hiver) } };
+  });
+  // 1. Libérations
+  const valid = {};
+  Object.values(subs).forEach(sub => {
+    const m = sub.manager, nd = newDocs[m];
+    if (!nd) { logs.push(`⚠️ ${m} : manager inconnu, soumission ignorée`); return; }
+    liberesRound[m] = [];
+    (sub.liberes || []).forEach(l => {
+      const idx = nd.joueurs.findIndex(j => hvNomKey(j) === hvNomKey(l));
+      if (idx === -1) { logs.push(`⚠️ ${m} : ${l.nom} (${l.poste}) introuvable dans l'effectif, libération ignorée`); return; }
+      if (nd.hiver.liberes.length >= HV_MAX_REMP) { logs.push(`❌ ${m} : ${l.nom} non libéré (déjà ${HV_MAX_REMP} remplacements)`); return; }
+      const pl = nd.joueurs[idx];
+      nd.joueurs.splice(idx, 1);
+      const rec = { nom: pl.nom, club: pl.club, poste: pl.poste, valeur: hvValeur(pl), round, motif: 'liberation' };
+      nd.hiver.liberes.push(rec); liberesRound[m].push(rec);
+    });
+    // Contrôles budget / places après libérations
+    const info = hvInfo(nd), bids = sub.bids || [];
+    const total = bids.reduce((s, b) => s + (b.mise || 0), 0);
+    const places = HV_EFFECTIF - nd.joueurs.length;
+    if (total > info.base) { logs.push(`❌ ${m} : ${total} pts misés pour ${info.base} disponibles → toutes ses mises sont annulées`); return; }
+    if (bids.length > places) { logs.push(`❌ ${m} : ${bids.length} cibles pour ${places} place(s) → toutes ses mises sont annulées`); return; }
+    valid[m] = bids;
+  });
+  // 2. Joueurs encore possédés après libérations
+  const owner = {};
+  Object.entries(newDocs).forEach(([m, d]) => d.joueurs.forEach(j => { owner[hvNomKey(j)] = m; }));
+  // 3. Agrégation des mises
+  Object.entries(valid).forEach(([m, bids]) => bids.forEach(b => {
+    const pid = hvPid(b);
+    if (!entries[pid]) entries[pid] = { nom: b.nom, club: b.club, poste: b.poste, bids: {} };
+    entries[pid].bids[m] = Math.max(1, parseInt(b.mise) || 1);
+  }));
+  // 4. Attribution
+  Object.values(entries).forEach(e => {
+    const vals = Object.values(e.bids);
+    e.max_bid = Math.max(...vals);
+    const own = owner[hvNomKey(e)];
+    if (own) { e.statut = 'invalide'; e.vainqueur = null; logs.push(`❌ ${e.nom} appartient toujours à ${own} : enchère sans effet`); return; }
+    const top = Object.keys(e.bids).filter(m => e.bids[m] === e.max_bid);
+    if (top.length > 1) { e.statut = 'tied'; e.vainqueur = null; return; }
+    e.statut = 'won'; e.vainqueur = top[0];
+    const nd = newDocs[top[0]];
+    nd.joueurs.push({ id: hvPid(e), nom: e.nom, club: e.club, poste: e.poste, mise: e.max_bid, origine: 'enchere_hiver', round_hiver: round });
+    nd.hiver.gagnes.push({ nom: e.nom, club: e.club, poste: e.poste, mise: e.max_bid, round });
+  });
+  return { newDocs, logs, liberesRound, entries };
+}
+
+async function hvLoadSubs(round) {
+  const snap = await getDocs(collection(db, 'soumissions'));
+  const all = {};
+  snap.forEach(d => { if (d.id.startsWith(`H${round}_`)) all[d.data().manager] = d.data(); });
+  return all;
+}
+
+async function renderHiver() {
+  const body = document.getElementById('hiv-body');
+  const isH = encConfig.mode === 'hiver';
+  document.getElementById('hiv-mode-label').textContent = isH ? `— ACTIF · Tour ${encConfig.round || 1}/${encConfig.total_rounds || 5}` : '— inactif (mode été)';
+  document.getElementById('hiv-toggle-mode').textContent = isH ? '☀️ Revenir au mode été' : '❄️ Activer le mode hiver';
+  // Masquer les vignettes d'été (évite de compiler un tour d'été par erreur)
+  ['enc-submissions-grid', 'enc-compile-btn', 'enc-attr-body', 'enc-history-body', 'enc-reset-all-btn'].forEach(id => {
+    const card = document.getElementById(id)?.closest('#section-enchere .container > div');
+    if (card) card.style.display = isH ? 'none' : '';
+  });
+  if (!isH) {
+    body.innerHTML = `<div style="font-size:12px;color:var(--muted);line-height:1.6">
+      Active le mode hiver pour ouvrir les enchères de janvier : les coachs libèrent jusqu'à 3 joueurs (valeur = mise d'été, 🃏 joker = 0),
+      reçoivent les points du classement fin J17 et misent sur de nouveaux joueurs. Les outils d'enchères d'été sont masqués pendant ce mode.<br>
+      Pense d'abord à cliquer <b>🃏 Valeurs jokers</b> (vignette Budgets & effectifs).</div>`;
+    return;
+  }
+  await loadEncBudgets();
+  const round = encConfig.round || 1, total = encConfig.total_rounds || 5;
+  const cl = hvClassementJ17();
+  const subs = await hvLoadSubs(round);
+  const passed = hvDeadlinePassed();
+  const box = t => `<div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:12px 14px;margin-bottom:12px">${t}</div>`;
+  const ttl = t => `<div style="font-weight:700;font-size:12px;margin-bottom:8px">${t}</div>`;
+  let html = '';
+
+  // A. Points classement
+  const clByM = Object.fromEntries(cl.rows.map(r => [r.m, r]));
+  html += box(ttl('① Points de mise — classement fin J17') +
+    `<div style="font-size:11px;color:${cl.provisoire ? 'var(--yellow)' : 'var(--muted)'};margin-bottom:8px">${cl.provisoire
+      ? `⚠️ La J17 n'est pas encore calculée : suggestion basée sur le classement après la J${cl.j} (provisoire). Enregistre seulement une fois la J17 terminée.`
+      : 'Suggestion calculée depuis le classement après la J17 (1er = 1 pt … 8e = 15 pts).'}
+      ${cl.egalites.length ? `<br>⚠️ Égalité de points pour ${cl.egalites.join(', ')} : départage au nombre de journées gagnées, ajuste à la main si besoin.` : ''}</div>
+    <table style="width:100%;font-size:12px;border-collapse:collapse"><tr style="color:var(--muted);text-align:left"><th>Manager</th><th>Rang (pts)</th><th>Pts de mise</th><th>Enregistré</th></tr>` +
+    MANAGERS.map(m => {
+      const r = clByM[m], saved = hvInfo(mgrDocs[m]).pts;
+      return `<tr style="border-top:1px solid var(--border)"><td style="padding:4px 0;font-weight:600">${esc(m)}</td>
+        <td>${r ? `${r.rang}e (${r.pts})` : '—'}</td>
+        <td><input type="number" min="0" data-hv-pts="${esc(m)}" value="${saved ?? (r ? r.ptsMise : '')}" style="width:60px;background:var(--surface);border:1px solid var(--border);color:var(--text);padding:4px 6px;border-radius:5px"></td>
+        <td style="color:${saved === null ? 'var(--yellow)' : 'var(--accent)'}">${saved === null ? 'non' : saved + ' pt(s)'}</td></tr>`;
+    }).join('') + `</table>
+    <div style="display:flex;gap:8px;margin-top:10px"><button class="btn btn-subtle" id="hv-pts-suggest" style="font-size:12px;padding:5px 12px">📊 Remplir depuis le classement</button>
+    <button class="btn btn-primary" id="hv-pts-save" style="font-size:12px;padding:5px 12px">💾 Enregistrer les points</button></div>`);
+
+  // B. Récap par manager
+  html += box(ttl('② Situation des coachs') +
+    `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px">` + MANAGERS.map(m => {
+      const d = mgrDocs[m] || {}, info = hvInfo(d);
+      return `<div style="background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:8px 10px;font-size:11px">
+        <div style="font-weight:700;font-size:12px">${esc(m)} <span style="color:var(--muted);font-weight:400">· ${(d.joueurs || []).length}/14 · ${info.remp}/3 rempl. · <span style="color:var(--accent)">${info.base} pts</span></span></div>
+        ${info.liberes.map(x => `<div style="color:#ef4444">− ${esc(x.nom)} (${x.motif === 'depart' ? 'départ, 0p' : x.valeur + 'p'}, T${x.round})</div>`).join('')}
+        ${info.gagnes.map(x => `<div style="color:var(--accent)">+ ${esc(x.nom)} (${x.mise}p, T${x.round})</div>`).join('')}
+      </div>`;
+    }).join('') + '</div>');
+
+  // C. Départ réel
+  html += box(ttl('③ Départ réel d\'un joueur (transfert hors Ligue 1)') +
+    `<div style="font-size:11px;color:var(--muted);margin-bottom:8px">Le joueur est retiré de l'effectif, compte dans les 3 remplacements et rapporte 0 pt. Le coach peut ensuite viser un remplaçant.</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <select id="hv-dep-mgr" style="background:var(--surface);border:1px solid var(--border);color:var(--text);padding:6px;border-radius:6px"><option value="">— Manager —</option>${MANAGERS.map(m => `<option>${esc(m)}</option>`).join('')}</select>
+      <select id="hv-dep-player" style="background:var(--surface);border:1px solid var(--border);color:var(--text);padding:6px;border-radius:6px;min-width:180px"><option value="">— Joueur —</option></select>
+      <button class="btn btn-subtle" id="hv-dep-btn" style="font-size:12px;padding:5px 12px;color:#ef4444;border-color:#ef4444">Enregistrer le départ</button>
+    </div>`);
+
+  // D. Suivi + compilation
+  const done = await getDoc(doc(db, 'resultats', `H${round}`));
+  let suivi = `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">` + MANAGERS.map(m => {
+    const s = subs[m];
+    const st = s ? (s.submitted ? '<span style="color:var(--accent)">✓ Envoyé</span>' : '<span style="color:var(--yellow)">✎ Brouillon</span>') : '<span style="color:var(--muted)">—</span>';
+    return `<span style="background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:4px 8px;font-size:11px"><b>${esc(m)}</b> ${st}</span>`;
+  }).join('') + '</div>';
+  if (round > total) {
+    suivi += `<div style="font-size:12px;color:var(--accent)">✓ Les ${total} tours d'hiver sont terminés.</div>`;
+  } else if (!passed) {
+    suivi += `<div style="font-size:12px;color:var(--muted)">🔒 Le détail des libérations et des mises reste secret jusqu'à la deadline${encConfig.deadline ? ' (' + new Date(encConfig.deadline).toLocaleString('fr-FR', { weekday: 'long', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) + ')' : ''}.</div>`;
+  } else {
+    const submitted = Object.fromEntries(Object.entries(subs).filter(([, s]) => s.submitted));
+    const plan = hvPlan(submitted, mgrDocs, round);
+    suivi += Object.values(submitted).map(s => `<div style="font-size:12px;padding:3px 0"><b>${esc(s.manager)}</b> — libère : ${(s.liberes || []).map(l => `${esc(l.nom)} (${l.valeur}p)`).join(', ') || 'aucun'} · vise : ${(s.bids || []).map(b => `${esc(b.nom)} ${esc(b.club)} ${b.poste} (${b.mise}p)`).join(', ') || 'aucun'}</div>`).join('') || '<div style="font-size:12px;color:var(--muted)">Aucune soumission envoyée.</div>';
+    const res = Object.values(plan.entries).map(e => `<div style="font-size:12px;padding:2px 0">${esc(e.nom)} (${esc(e.club)}, ${e.poste}) → ${e.statut === 'won' ? `<b style="color:var(--accent)">${esc(e.vainqueur)}</b> ${e.max_bid}p` : e.statut === 'tied' ? '<span style="color:var(--yellow)">égalité → remis en jeu</span>' : '<span style="color:#ef4444">sans effet</span>'} <span style="color:var(--muted)">[${Object.entries(e.bids).map(([m, v]) => `${m} ${v}`).join(', ')}]</span></div>`).join('');
+    suivi += `<div style="margin-top:10px;font-weight:700;font-size:12px">Aperçu du résultat</div>${res || '<div style="font-size:12px;color:var(--muted)">Aucune enchère valide.</div>'}
+      ${plan.logs.map(l => `<div style="font-size:12px;color:var(--yellow)">${esc(l)}</div>`).join('')}`;
+    if (!Object.keys(submitted).length) suivi += '';
+    suivi += done.exists()
+      ? `<div style="margin-top:10px;font-size:12px;color:var(--accent)">✓ Tour déjà compilé.</div>`
+      : `<button class="btn btn-primary" id="hv-compile-btn" style="margin-top:10px">⚡ Compiler le tour ${round} d'hiver</button>`;
+  }
+  // Annulation de la dernière compilation
+  const prevDone = round > 1 ? await getDoc(doc(db, 'resultats', `H${round - 1}`)) : null;
+  if (prevDone && prevDone.exists() && prevDone.data().avant) {
+    suivi += `<div style="margin-top:10px"><button class="btn btn-subtle" id="hv-undo-btn" style="font-size:12px;padding:5px 12px;color:#e57373;border-color:#e57373">↩ Annuler la compilation du tour ${round - 1}</button></div>`;
+  }
+  html += box(ttl(`④ Tour ${Math.min(round, total)}/${total} — suivi et compilation`) + suivi);
+  body.innerHTML = html;
+
+  // Handlers
+  document.getElementById('hv-pts-suggest').onclick = () => {
+    cl.rows.forEach(r => { const inp = body.querySelector(`[data-hv-pts="${r.m}"]`); if (inp) inp.value = r.ptsMise; });
+  };
+  document.getElementById('hv-pts-save').onclick = async () => {
+    if (cl.provisoire && !confirm(`La J17 n'est pas encore calculée. Enregistrer quand même ces points ?`)) return;
+    const batch = writeBatch(db);
+    body.querySelectorAll('[data-hv-pts]').forEach(inp => {
+      const v = inp.value === '' ? null : Math.max(0, parseInt(inp.value) || 0);
+      batch.update(doc(db, 'managers', inp.dataset.hvPts), { 'hiver.pts_classement': v });
+    });
+    await batch.commit();
+    toast('✅ Points de classement enregistrés');
+    await renderHiver();
+  };
+  const depMgr = document.getElementById('hv-dep-mgr'), depPl = document.getElementById('hv-dep-player');
+  depMgr.onchange = () => {
+    const js = (mgrDocs[depMgr.value] || {}).joueurs || [];
+    depPl.innerHTML = '<option value="">— Joueur —</option>' + js.map((j, i) => `<option value="${i}">${esc(j.poste)} · ${esc(j.nom)} (${esc(j.club)})</option>`).join('');
+  };
+  document.getElementById('hv-dep-btn').onclick = async () => {
+    const m = depMgr.value, i = depPl.value;
+    if (!m || i === '') { alert('Choisis un manager et un joueur.'); return; }
+    const d = mgrDocs[m], pl = d.joueurs[parseInt(i)], info = hvInfo(d);
+    let msg = `Départ réel de ${pl.nom} (${pl.club}) chez ${m} ?\nIl sera retiré de l'effectif, comptera dans les 3 remplacements et rapportera 0 pt.`;
+    if (info.remp >= HV_MAX_REMP) msg += `\n\n⚠️ ${m} a déjà utilisé ses ${HV_MAX_REMP} remplacements : il ne pourra pas le remplacer aux enchères.`;
+    if (!confirm(msg)) return;
+    const joueurs = d.joueurs.filter((_, k) => k !== parseInt(i));
+    const liberes = [...info.liberes, { nom: pl.nom, club: pl.club, poste: pl.poste, valeur: 0, round, motif: 'depart' }];
+    await updateDoc(doc(db, 'managers', m), { joueurs, 'hiver.liberes': liberes });
+    try { await api('POST', '/sync-roster', {}); } catch (e) { console.warn(e); }
+    toast(`✅ Départ de ${pl.nom} enregistré (roster.json synchronisé) — pense à Publier GitHub`);
+    await renderHiver(); renderEncBudgets();
+  };
+  const cbtn = document.getElementById('hv-compile-btn');
+  if (cbtn) cbtn.onclick = () => hvCompile(round);
+  const ubtn = document.getElementById('hv-undo-btn');
+  if (ubtn) ubtn.onclick = () => hvUndo(round - 1);
+}
+window.renderHiver = renderHiver;
+
+async function hvCompile(round) {
+  if (!hvDeadlinePassed()) { alert('La deadline n\'est pas encore passée.'); return; }
+  await loadEncBudgets();
+  const subs = Object.fromEntries(Object.entries(await hvLoadSubs(round)).filter(([, s]) => s.submitted));
+  const missing = MANAGERS.filter(m => !subs[m]);
+  const plan = hvPlan(subs, mgrDocs, round);
+  if (!confirm(`Compiler le tour ${round} d'hiver ?\n\n${Object.keys(subs).length} soumission(s) envoyée(s)${missing.length ? ` (rien de : ${missing.join(', ')})` : ''}.\n${Object.values(plan.entries).filter(e => e.statut === 'won').length} joueur(s) attribué(s).\n${plan.logs.length ? '\n' + plan.logs.join('\n') + '\n' : ''}\nLes joueurs libérés sont retirés des effectifs.`)) return;
+  const avant = {};
+  Object.keys(plan.newDocs).forEach(m => { avant[m] = { joueurs: mgrDocs[m].joueurs || [], hiver: mgrDocs[m].hiver || null }; });
+  const batch = writeBatch(db);
+  Object.entries(plan.newDocs).forEach(([m, nd]) => batch.update(doc(db, 'managers', m), { joueurs: nd.joueurs, hiver: nd.hiver }));
+  batch.set(doc(db, 'resultats', `H${round}`), { joueurs: plan.entries, liberes: plan.liberesRound, avant, compiled_at: new Date().toISOString() });
+  encConfig = { ...encConfig, round: round + 1, actif: false };
+  batch.set(doc(db, 'config', 'enchere'), encConfig);
+  await batch.commit();
+  // clubs.json (logos) pour les nouveaux joueurs + roster.json
+  Object.values(plan.entries).filter(e => e.statut === 'won').forEach(e => {
+    const id = (window.CLUB_IDS_A || {})[(e.club || '').toUpperCase().trim()];
+    if (id && typeof CLUBS !== 'undefined') CLUBS[e.nom] = id;
+  });
+  try { await api('POST', '/clubs', CLUBS); } catch (e) { console.warn('clubs.json :', e); }
+  let syncOk = true;
+  try { const r = await api('POST', '/sync-roster', {}); syncOk = !!r.ok; } catch (e) { syncOk = false; }
+  await loadEncConfig();
+  await renderHiver(); renderEncBudgets();
+  alert(`✓ Tour ${round} d'hiver compilé.\n${syncOk ? 'roster.json synchronisé.' : '⚠️ Synchro roster.json en échec : clique "📥 Synchro roster.json".'}\n\nÀ faire maintenant :\n• Recharge la page admin puis vérifie les compos de la journée en cours (joueurs libérés à retirer)\n• Clique "Publier GitHub"\n• Fixe la deadline du tour suivant et coche "Enchères actives" (Configuration du tour)`);
+}
+
+async function hvUndo(round) {
+  const snap = await getDoc(doc(db, 'resultats', `H${round}`));
+  if (!snap.exists() || !snap.data().avant) { alert('Rien à annuler.'); return; }
+  if (!confirm(`Annuler la compilation du tour ${round} d'hiver ?\nLes effectifs et budgets reviennent à leur état d'avant compilation (les soumissions des coachs sont conservées).\n\n⚠️ Tout joker ou départ enregistré depuis cette compilation sera aussi annulé.`)) return;
+  const avant = snap.data().avant;
+  const batch = writeBatch(db);
+  Object.entries(avant).forEach(([m, d]) => batch.update(doc(db, 'managers', m), { joueurs: d.joueurs || [], hiver: d.hiver || { pts_classement: null, liberes: [], gagnes: [] } }));
+  batch.delete(doc(db, 'resultats', `H${round}`));
+  encConfig = { ...encConfig, round, actif: false };
+  batch.set(doc(db, 'config', 'enchere'), encConfig);
+  await batch.commit();
+  try { await api('POST', '/sync-roster', {}); } catch (e) { console.warn(e); }
+  await loadEncConfig();
+  await renderHiver(); renderEncBudgets();
+  toast(`↩ Compilation du tour ${round} annulée (roster.json resynchronisé)`);
+}
+
+document.getElementById('hiv-refresh').addEventListener('click', () => renderHiver());
+document.getElementById('hiv-toggle-mode').addEventListener('click', async () => {
+  if (encConfig.mode === 'hiver') {
+    if (!confirm('Revenir au mode été ? (la page Enchères des coachs réaffichera les enchères d\'été)')) return;
+    encConfig = { ...encConfig, mode: 'ete', round: encConfig.ete_round || encConfig.round, actif: false };
+  } else {
+    if (!confirm('Activer le mercato d\'hiver ?\n\nTour remis à 1/5, enchères fermées, deadline proposée : lundi 04/01/2027 20h.\nCoche "Enchères actives" quand tu veux ouvrir.')) return;
+    encConfig = { ...encConfig, mode: 'hiver', ete_round: encConfig.round, round: 1, total_rounds: 5, actif: false,
+      deadline: new Date('2027-01-04T20:00:00').toISOString() };
+  }
+  await setDoc(doc(db, 'config', 'enchere'), encConfig);
+  await loadEncConfig();
+  document.getElementById('enc-suivi-round').textContent = encConfig.round;
+  document.getElementById('enc-compile-round').textContent = encConfig.round;
+  await renderHiver();
+});
+
 // ── Valeurs jokers (règlement §2.4) ───────────────────────
 // Jusqu'au 28/12/2026, un joueur IN par joker héritait de la mise du joueur OUT.
 // Ce bouton remet chaque joueur à sa vraie valeur : sa mise s'il a été gagné aux
@@ -3630,6 +3943,7 @@ document.getElementById('enc-recalc-btn').addEventListener('click', async () => 
 
 // ── Reset complet des enchères ────────────────────────────
 document.getElementById('enc-reset-all-btn').addEventListener('click', async () => {
+  if (encConfig.mode === 'hiver') { alert("Mode mercato d'hiver actif : cet outil des enchères d'été est désactivé (utilise la vignette ❄️ Mercato d'hiver)."); return; }
   if (!confirm('⚠️ ATTENTION — Réinitialisation complète des enchères\n\nCette action va :\n• Supprimer toutes les soumissions\n• Supprimer tous les résultats\n• Remettre les budgets à 140 pts\n• Remettre le tour à 1\n\nContinuer ?')) return;
   if (!confirm('Dernière confirmation — cette action est IRRÉVERSIBLE.\n\nÊtes-vous sûr de vouloir tout effacer ?')) return;
 
@@ -3885,6 +4199,7 @@ document.getElementById('enc-refresh-compile').addEventListener('click', renderC
 
 // ── Compilation ───────────────────────────────────────────
 document.getElementById('enc-compile-btn').addEventListener('click', async () => {
+  if (encConfig.mode === 'hiver') { alert("Mode mercato d'hiver actif : cet outil des enchères d'été est désactivé (utilise la vignette ❄️ Mercato d'hiver)."); return; }
   try {
     const round = encConfig.round || 1;
 
@@ -4017,6 +4332,7 @@ async function compileRound(round) {
 
 // ── Annuler une compilation ───────────────────────────────
 document.getElementById('enc-reset-btn').addEventListener('click', async () => {
+  if (encConfig.mode === 'hiver') { alert("Mode mercato d'hiver actif : cet outil des enchères d'été est désactivé (utilise la vignette ❄️ Mercato d'hiver)."); return; }
   const round = encConfig.round || 1;
 
   // Déterminer quel tour annuler (même logique que renderCompileSection)
