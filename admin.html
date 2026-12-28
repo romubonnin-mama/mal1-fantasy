@@ -3550,6 +3550,14 @@ function hvInfo(d) {
   return { pts, liberes, gagnes, remp: liberes.length,
     base: (pts || 0) + liberes.reduce((s, x) => s + (x.valeur || 0), 0) - gagnes.reduce((s, x) => s + (x.mise || 0), 0) };
 }
+// Vrai si chaque joueur entré par joker (historique JOKERS) et encore dans l'effectif
+// de ce manager est bien marqué origine:'joker' (sinon il porte encore l'ancienne mise).
+function hvJokersFixed() {
+  const lastIn = {};
+  (typeof JOKERS !== 'undefined' ? JOKERS : []).forEach(j => { lastIn[`${j.manager}__${(j.in?.nom || '').toUpperCase()}`] = true; });
+  return !MANAGERS.some(m => ((mgrDocs[m] || {}).joueurs || []).some(p =>
+    lastIn[`${m}__${(p.nom || '').toUpperCase()}`] && p.origine !== 'joker' && p.origine !== 'enchere_hiver' && (p.mise || 0) > 0));
+}
 function hvDeadlinePassed() { return encConfig.deadline ? new Date() > new Date(encConfig.deadline) : false; }
 
 // Classement fin J17 depuis data.json (evolution = cumul par journée)
@@ -3652,6 +3660,12 @@ async function renderHiver() {
   const box = t => `<div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:12px 14px;margin-bottom:12px">${t}</div>`;
   const ttl = t => `<div style="font-weight:700;font-size:12px;margin-bottom:8px">${t}</div>`;
   let html = '';
+  if (!hvJokersFixed()) {
+    html += `<div style="background:rgba(239,68,68,.12);border:1px solid #ef4444;border-radius:8px;padding:12px 14px;margin-bottom:12px;font-size:12px;color:#ef4444">
+      ⚠️ <b>Les joueurs acquis par joker ont encore la mise du joueur sorti</b> au lieu de 0 pt : leurs valeurs de libération sont fausses.
+      La compilation est bloquée tant que ce n'est pas corrigé.
+      <div style="margin-top:8px"><button class="btn btn-primary" id="hv-fix-jokers" style="font-size:12px;padding:5px 12px">🃏 Corriger les valeurs jokers maintenant</button></div></div>`;
+  }
 
   // A. Points classement
   const clByM = Object.fromEntries(cl.rows.map(r => [r.m, r]));
@@ -3723,6 +3737,8 @@ async function renderHiver() {
   body.innerHTML = html;
 
   // Handlers
+  const fixBtn = document.getElementById('hv-fix-jokers');
+  if (fixBtn) fixBtn.onclick = () => document.getElementById('enc-fix-joker-btn').click();
   document.getElementById('hv-pts-suggest').onclick = () => {
     cl.rows.forEach(r => { const inp = body.querySelector(`[data-hv-pts="${r.m}"]`); if (inp) inp.value = r.ptsMise; });
   };
@@ -3766,6 +3782,7 @@ window.renderHiver = renderHiver;
 async function hvCompile(round) {
   if (!hvDeadlinePassed()) { alert('La deadline n\'est pas encore passée.'); return; }
   await loadEncBudgets();
+  if (!hvJokersFixed()) { alert('Corrige d\'abord les valeurs des joueurs acquis par joker (bouton 🃏 en haut de la vignette ❄️).'); return; }
   const subs = Object.fromEntries(Object.entries(await hvLoadSubs(round)).filter(([, s]) => s.submitted));
   const missing = MANAGERS.filter(m => !subs[m]);
   const plan = hvPlan(subs, mgrDocs, round);
@@ -3871,6 +3888,7 @@ document.getElementById('enc-fix-joker-btn').addEventListener('click', async () 
     await loadEncBudgets();
     renderEncBudgets();
     alert(`✓ ${lignes.length} valeur(s) corrigée(s).`);
+    if (window.renderHiver) await window.renderHiver();
   } catch (e) {
     alert('❌ Erreur : ' + e.message);
   } finally {
