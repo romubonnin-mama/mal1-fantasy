@@ -1212,7 +1212,7 @@ async function loadResults() {
 //                            gagnes:[{nom,club,poste,mise,round}] }
 //   soumissions/H{tour}_{NOM} = { manager, round, mode:'hiver', liberes:[…], bids:[…], submitted, total }
 //   resultats/H{tour} = { joueurs:{pid:{nom,club,poste,statut,vainqueur,bids,max_bid}}, liberes:{NOM:[…]} }
-// Budget = points classement fin J17 + valeurs libérées − mises gagnées (conservé d'un tour à l'autre).
+// Budget = points du classement au début du mercato (après la J config/enchere.classement_j) + valeurs libérées − mises gagnées (conservé d'un tour à l'autre).
 // Max 3 remplacements (départs réels inclus, à 0 pt). 1 joueur visé par place libre (effectif 14).
 // ══════════════════════════════════════════════════════════════════════
 const H_MAX_REMP = 3, H_EFFECTIF = 14;
@@ -1330,11 +1330,11 @@ function renderHiver() {
   document.getElementById('h-bid-count').textContent = H.bids.length;
 
   const ptsTxt = info.pts === null
-    ? `<span style="color:var(--yellow)">en attente (fin de la J17)</span>`
+    ? `<span style="color:var(--yellow)">en attente</span>`
     : `<b>${info.pts}</b>`;
   document.getElementById('h-budget-explain').innerHTML = `
     <div class="h-step" style="margin-bottom:6px">Mes points de mise</div>
-    Classement fin J17 : ${ptsTxt} pt(s)<br>
+    Classement au début du mercato${CONFIG.classement_j ? ` (après la J${CONFIG.classement_j})` : ''} : ${ptsTxt} pt(s)<br>
     ${info.recup ? `+ joueurs libérés aux tours précédents : <b>${info.recup}</b><br>` : ''}
     ${info.depense ? `− joueurs gagnés aux tours précédents : <b>${info.depense}</b><br>` : ''}
     ${st.libValeur || st.libPlayers.length ? `+ joueurs libérés ce tour : <b>${st.libValeur}</b><br>` : ''}

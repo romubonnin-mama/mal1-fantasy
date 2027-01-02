@@ -3534,7 +3534,8 @@ document.getElementById('enc-sync-roster-btn').addEventListener('click', async (
 //   config/enchere.mode = 'hiver' (round 1..total_rounds, deadline, actif)
 //   managers/{NOM}.hiver = { pts_classement, liberes:[…], gagnes:[…] }
 //   soumissions/H{tour}_{NOM}, resultats/H{tour} = { joueurs, liberes, avant, compiled_at }
-// Règles validées par l'admin le 28/12/2026 : points = classement fin J17 (1er 1 … 8e 15),
+// Règles validées par l'admin le 28/12/2026 : points = barème 1er 1 … 8e 15,
+// classement de référence = ouverture du mercato (décision du 02/01/2027), réglable : config/enchere.classement_j,
 // points conservés d'un tour à l'autre, départ réel = compte dans les 3 remplacements à 0 pt,
 // 1 joueur visé par place libre (effectif 14).
 // ══════════════════════════════════════════════════════════════════════
@@ -3560,16 +3561,21 @@ function hvJokersFixed() {
 }
 function hvDeadlinePassed() { return encConfig.deadline ? new Date() > new Date(encConfig.deadline) : false; }
 
-// Classement fin J17 depuis data.json (evolution = cumul par journée)
-function hvClassementJ17() {
+// Journée de référence du classement (ouverture du mercato) : réglable dans la vignette ①
+const HV_CLASSEMENT_J_DEFAUT = 15;
+let hvJSaisie = null; // valeur choisie à l'écran, pas encore enregistrée
+function hvJRef() { return hvJSaisie || encConfig.classement_j || HV_CLASSEMENT_J_DEFAUT; }
+
+// Classement après la journée jRef depuis data.json (evolution = cumul par journée)
+function hvClassement(jRef) {
   const evo = (typeof DATA !== 'undefined' && DATA && DATA.evolution) || {};
   const rows = Object.entries(evo).map(([m, arr]) => {
-    const e17 = (arr || []).find(x => x.j === 17);
+    const ref = (arr || []).find(x => x.j === jRef);
     const last = (arr || []).reduce((a, x) => (!a || x.j > a.j) ? x : a, null);
-    return { m, pts: e17 ? e17.pts : (last ? last.pts : 0), j: e17 ? 17 : (last ? last.j : 0) };
+    return { m, pts: ref ? ref.pts : (last ? last.pts : 0), j: ref ? jRef : (last ? last.j : 0) };
   }).sort((a, b) => b.pts - a.pts);
   rows.forEach((r, i) => { r.rang = i + 1; r.ptsMise = 2 * (i + 1) - 1; });
-  const provisoire = !rows.length || rows.some(r => r.j !== 17);
+  const provisoire = !rows.length || rows.some(r => r.j !== jRef);
   const egalites = rows.filter((r, i) => i && rows[i - 1].pts === r.pts).map(r => r.m);
   return { rows, provisoire, egalites, j: rows.length ? Math.max(...rows.map(r => r.j)) : 0 };
 }
@@ -3648,13 +3654,13 @@ async function renderHiver() {
   if (!isH) {
     body.innerHTML = `<div style="font-size:12px;color:var(--muted);line-height:1.6">
       Active le mode hiver pour ouvrir les enchères de janvier : les coachs libèrent jusqu'à 3 joueurs (valeur = mise d'été, 🃏 joker = 0),
-      reçoivent les points du classement fin J17 et misent sur de nouveaux joueurs. Les outils d'enchères d'été sont masqués pendant ce mode.<br>
+      reçoivent les points du classement au début du mercato et misent sur de nouveaux joueurs. Les outils d'enchères d'été sont masqués pendant ce mode.<br>
       Pense d'abord à cliquer <b>🃏 Valeurs jokers</b> (vignette Budgets & effectifs).</div>`;
     return;
   }
   await loadEncBudgets();
   const round = encConfig.round || 1, total = encConfig.total_rounds || 5;
-  const cl = hvClassementJ17();
+  const jRef = hvJRef(), cl = hvClassement(jRef);
   const subs = await hvLoadSubs(round);
   const passed = hvDeadlinePassed();
   const box = t => `<div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:12px 14px;margin-bottom:12px">${t}</div>`;
@@ -3669,10 +3675,12 @@ async function renderHiver() {
 
   // A. Points classement
   const clByM = Object.fromEntries(cl.rows.map(r => [r.m, r]));
-  html += box(ttl('① Points de mise — classement fin J17') +
+  html += box(ttl('① Points de mise — classement au début du mercato') +
+    `<div style="font-size:12px;margin-bottom:8px">Classement après la J <input type="number" min="1" max="34" id="hv-classement-j" value="${jRef}" style="width:55px;background:var(--surface);border:1px solid var(--border);color:var(--text);padding:4px 6px;border-radius:5px">
+      <span style="color:var(--muted);font-size:11px">(enregistré avec les points)</span></div>` +
     `<div style="font-size:11px;color:${cl.provisoire ? 'var(--yellow)' : 'var(--muted)'};margin-bottom:8px">${cl.provisoire
-      ? `⚠️ La J17 n'est pas encore calculée : suggestion basée sur le classement après la J${cl.j} (provisoire). Enregistre seulement une fois la J17 terminée.`
-      : 'Suggestion calculée depuis le classement après la J17 (1er = 1 pt … 8e = 15 pts).'}
+      ? `⚠️ La J${jRef} n'est pas encore calculée : suggestion basée sur le classement après la J${cl.j} (provisoire). Enregistre seulement une fois la J${jRef} terminée.`
+      : `Suggestion calculée depuis le classement après la J${jRef} (1er = 1 pt … 8e = 15 pts).`}
       ${cl.egalites.length ? `<br>⚠️ Égalité de points pour ${cl.egalites.join(', ')} : départage au nombre de journées gagnées, ajuste à la main si besoin.` : ''}</div>
     <table style="width:100%;font-size:12px;border-collapse:collapse"><tr style="color:var(--muted);text-align:left"><th>Manager</th><th>Rang (pts)</th><th>Pts de mise</th><th>Enregistré</th></tr>` +
     MANAGERS.map(m => {
@@ -3742,14 +3750,21 @@ async function renderHiver() {
   document.getElementById('hv-pts-suggest').onclick = () => {
     cl.rows.forEach(r => { const inp = body.querySelector(`[data-hv-pts="${r.m}"]`); if (inp) inp.value = r.ptsMise; });
   };
+  document.getElementById('hv-classement-j').onchange = async e => {
+    hvJSaisie = Math.min(34, Math.max(1, parseInt(e.target.value) || HV_CLASSEMENT_J_DEFAUT));
+    await renderHiver();
+    document.getElementById('hv-pts-suggest').click(); // points recalculés pour la nouvelle journée
+  };
   document.getElementById('hv-pts-save').onclick = async () => {
-    if (cl.provisoire && !confirm(`La J17 n'est pas encore calculée. Enregistrer quand même ces points ?`)) return;
+    if (cl.provisoire && !confirm(`La J${jRef} n'est pas encore calculée. Enregistrer quand même ces points ?`)) return;
     const batch = writeBatch(db);
     body.querySelectorAll('[data-hv-pts]').forEach(inp => {
       const v = inp.value === '' ? null : Math.max(0, parseInt(inp.value) || 0);
       batch.update(doc(db, 'managers', inp.dataset.hvPts), { 'hiver.pts_classement': v });
     });
+    batch.update(doc(db, 'config', 'enchere'), { classement_j: jRef });
     await batch.commit();
+    encConfig.classement_j = jRef; hvJSaisie = null;
     toast('✅ Points de classement enregistrés');
     await renderHiver();
   };
